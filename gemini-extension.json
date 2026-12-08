@@ -1,6 +1,6 @@
 {
   "name": "bibu",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Bibu, the e-mail outreach infrastructure for AI agents: people and their checked work emails, warmed-up sending addresses, sending and replies. Bibu's MCP server plus 38 outbound skills.",
   "mcpServers": {
     "bibu": { "httpUrl": "https://meetbibu.com/mcp" }

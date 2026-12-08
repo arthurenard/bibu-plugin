@@ -1,13 +1,13 @@
 {
   "name": "bibu",
   "owner": { "name": "Bibu", "url": "https://meetbibu.com" },
-  "metadata": { "description": "Bibu's plugin: the MCP server and the outbound skills.", "version": "1.0.1" },
+  "metadata": { "description": "Bibu's plugin: the MCP server and the outbound skills.", "version": "1.0.2" },
   "plugins": [
     {
       "name": "bibu",
       "source": "./",
       "description": "Bibu, the e-mail outreach infrastructure for AI agents: people and their checked work emails, warmed-up sending addresses, sending and replies. Bibu's MCP server plus 38 outbound skills.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": { "name": "Bibu", "url": "https://meetbibu.com" },
       "homepage": "https://meetbibu.com",
       "license": "MIT",
