@@ -3,9 +3,23 @@
   "displayName": "Bibu",
   "version": "1.0.0",
   "description": "Bibu, the e-mail outreach infrastructure for AI agents: people and their checked work emails, warmed-up sending addresses, sending and replies. Bibu's MCP server plus 38 outbound skills.",
-  "author": { "name": "Bibu", "url": "https://meetbibu.com" },
+  "author": {
+    "name": "Bibu",
+    "url": "https://meetbibu.com"
+  },
   "homepage": "https://meetbibu.com",
+  "privacyPolicyUrl": "https://meetbibu.com/privacy",
   "repository": "https://github.com/arthurenard/bibu-plugin",
   "license": "MIT",
-  "keywords": ["cold-email","outbound","email-outreach","lead-generation","sales","gtm","mcp","skills"]
+  "keywords": [
+    "cold-email",
+    "outbound",
+    "email-outreach",
+    "lead-generation",
+    "sales",
+    "gtm",
+    "mcp",
+    "skills"
+  ],
+  "icon": ".claude-plugin/icon.png"
 }

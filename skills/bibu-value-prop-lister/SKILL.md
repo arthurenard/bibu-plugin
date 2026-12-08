@@ -1,6 +1,6 @@
 ---
 name: bibu-value-prop-lister
-description: Turns the person's own material (website text, deck, one-pagers, case studies, call notes) and the replies already in their Bibu inbox into a ranked inventory of value propositions, each written as an outcome for a named buyer, tied to its proof and sized with Bibu's free people count, so every cold email sent with Bibu draws from the same checked promises. Use when the person says "list my value props", "what should my cold emails promise", "which benefit do I lead with", "sort out our messaging before the campaign", "liste mes propositions de valeur", "qu'est-ce qu'on met en avant dans nos emails", "clarifie notre promesse avant la campagne Bibu". It reads and counts only: it spends nothing and sends nothing.
+description: "Turns the person's own material (website text, deck, one-pagers, case studies, call notes) and the replies already in their Bibu inbox into a ranked inventory of value propositions, each written as an outcome for a named buyer, tied to its proof and sized with Bibu's free people count, so every cold email sent with Bibu draws from the same checked promises. Use when the person says \"list my value props\", \"what should my cold emails promise\", \"which benefit do I lead with\", \"sort out our messaging before the campaign\", \"liste mes propositions de valeur\", \"qu'est-ce qu'on met en avant dans nos emails\", \"clarifie notre promesse avant la campagne Bibu\". It reads and counts only: it spends nothing and sends nothing."
 ---
 
 # Value proposition inventory for Bibu campaigns

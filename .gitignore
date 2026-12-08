@@ -1,1 +1,3 @@
 .DS_Store
+# Tools for the maintainers, kept off the plugin (the directory accepts no scripts): sync.mjs, publish-registry.mjs
+scripts/

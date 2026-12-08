@@ -1,6 +1,6 @@
 ---
 name: bibu-cta-designer
-description: Designs the closing ask of cold emails sent with Bibu: one low-effort, useful ask that earns a reply before asking for anyone's time, fitted to each persona (seniority, department) and to each step of the sequence, checked against the account's own replies, then written into the campaign's unsent emails with update_people_emails once the person approves. Use when the person says "what should I ask at the end of my email", "my emails get no replies", "rewrite my call to action", "no meeting link in the first email", "par quelle question finir mes emails", "améliore l'appel à l'action de ma campagne Bibu", "mes emails ne génèrent pas de réponses", "change la demande en fin d'email".
+description: "Designs the closing ask of cold emails sent with Bibu: one low-effort, useful ask that earns a reply before asking for anyone's time, fitted to each persona (seniority, department) and to each step of the sequence, checked against the account's own replies, then written into the campaign's unsent emails with update_people_emails once the person approves. Use when the person says \"what should I ask at the end of my email\", \"my emails get no replies\", \"rewrite my call to action\", \"no meeting link in the first email\", \"par quelle question finir mes emails\", \"améliore l'appel à l'action de ma campagne Bibu\", \"mes emails ne génèrent pas de réponses\", \"change la demande en fin d'email\"."
 ---
 
 # Designing the ask in Bibu cold emails
