@@ -39,6 +39,13 @@ copilot plugin install bibu@bibu
 
 The first tool call opens Bibu's sign-in page in your browser. There you choose what your agent may do: read only, or also campaigns, sending, webhooks and billing. You change it later on Bibu's "Connect your agent" page.
 
+## People's data: sources, legal basis, opt-out
+
+- **Sources.** Professional databases kept by specialised providers; public company registers (France, UK, US) and US public filings; French public directories; and the lists a client brings itself. Signals come only from public sources: news, company announcements, job ads, public tenders, registers and public LinkedIn activity. Anyone can ask Bibu where their data came from.
+- **Legal basis.** For each email, the one its sender relies on: in France, usually its legitimate interest in presenting an offer to professionals, about their job. Bibu keeps what its sources return on its own legitimate interest (not repeating the same searches), never sells it, and deletes signals after 30 days.
+- **How people are told.** Bibu's [privacy policy](https://meetbibu.com/privacy) describes all of this. For each person, Bibu marks what the law of their country requires each email to carry, and its terms make each sender add it, such as an unsubscribe link.
+- **Opt-out.** Anyone can write to arthur@meetbibu.com to see, correct or delete their data, or to object: Bibu answers within a month and stops that sender's emails to them. In an email, the unsubscribe link stops that sender's emails and any reply stops the sequence; unsubscribed and bounced addresses stay on the sender's blocklist for good. Bibu tracks neither opens nor clicks.
+
 ## Skills
 
 <!-- skills:start -->
