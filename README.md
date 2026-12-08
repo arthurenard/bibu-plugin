@@ -1,0 +1,112 @@
+# Bibu for AI agents
+
+Bibu is the e-mail outreach infrastructure for AI agents. Bibu finds people and their checked work emails, provides the domains and sending addresses, sends the emails your agent writes and brings the replies back to it. Your agent does the thinking: whom to target, what to write, how to answer. Bibu has no AI model inside.
+
+This repository gives your agent two things:
+
+- **Bibu's MCP server** at `https://meetbibu.com/mcp`: one tool for each job (people, emails, sending addresses, campaigns, replies, signals, the plan). Nothing runs on your computer.
+- **38 outbound skills**: targeting, writing, replies, analysis. Each skill gives your agent the steps for one job, done with Bibu's tools.
+
+You need a Bibu account: [meetbibu.com](https://meetbibu.com). Prices: [meetbibu.com/pricing](https://meetbibu.com/pricing).
+
+## Install
+
+**Claude Code**
+
+```
+/plugin marketplace add arthurenard/bibu-plugin
+/plugin install bibu@bibu
+```
+
+**Gemini CLI**
+
+```bash
+gemini extensions install https://github.com/arthurenard/bibu-plugin
+```
+
+**GitHub Copilot CLI**
+
+```bash
+copilot plugin marketplace add arthurenard/bibu-plugin
+copilot plugin install bibu@bibu
+```
+
+**VS Code**: [add Bibu's MCP server](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bibu%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmeetbibu.com%252Fmcp%2522%257D).
+
+**Claude, ChatGPT, Cursor and other assistants**: add the MCP server `https://meetbibu.com/mcp`. The steps for each assistant are in [Bibu's docs](https://meetbibu.com/docs). Each skill is also a download on [meetbibu.com/skills](https://meetbibu.com/skills).
+
+## Sign in
+
+The first tool call opens Bibu's sign-in page in your browser. There you choose what your agent may do: read only, or also campaigns, sending, webhooks and billing. You change it later on Bibu's "Connect your agent" page.
+
+## Skills
+
+<!-- skills:start -->
+
+### Writing
+
+- **Write the first email** (`bibu-copywriting-first-touch`): A first email for each prospect, written from their Bibu data, then loaded into a campaign.
+- **Sequence for VPs** (`bibu-copywriting-vp-sequence`): Three emails per VP, follow-ups included, loaded into your Bibu campaign.
+- **Sequence for team managers** (`bibu-copywriting-manager-sequence`): Three emails per manager, drawn from their team’s daily work, loaded into your Bibu campaign.
+- **Sequence for individual contributors** (`bibu-copywriting-ic-sequence`): Three emails for the people who do the work: get their view or win an inside champion.
+- **Follow up without repeating** (`bibu-copywriting-follow-up`): Follow-ups that each bring a new reason to reply, updated in Bibu before they go out.
+- **Answer prospect replies** (`bibu-reply-handler`): Each reply read and sorted, a draft you approve, then the deal updated in Bibu.
+- **The right closing ask** (`bibu-cta-designer`): An email ending that asks for a reply, not a meeting, fitted to each type of prospect.
+- **List your value props** (`bibu-value-prop-lister`): The promises in your own material, ranked, each with its proof and its buyer.
+- **LinkedIn messages after acceptance** (`bibu-linkedin-sequence`): Two LinkedIn messages you send yourself, in step with your Bibu emails, never on the same day.
+
+### Analysis
+
+- **Campaign diagnosis** (`bibu-outbound-analyst`): What holds your campaigns back, measured against your own history, and the fixes to make.
+- **Pipeline dashboard** (`bibu-pipeline-analysis`): Your open deals in an interactive dashboard: replies waiting on you, cost per meeting.
+- **Email analysis** (`bibu-copywriting-analyzer`): A score for your emails, set against your real campaign results, and the parts to rewrite.
+- **Three campaign angles** (`bibu-campaign-angle-finder`): Three distinct angles for one buyer, each with its hook, proof, ask and audience size in Bibu.
+- **In-depth account analysis** (`bibu-deep-company-analyser`): A full brief on one target company: priorities, triggers, decision makers and an angle for each.
+- **Competitor map** (`bibu-competitor-finder`): Your competitors, angles that set you apart, and a lawful plan to reach their customers.
+- **Market facts** (`bibu-market-research-edp`): Checked facts of your market that make your offer urgent, each tied to a target and an opening line.
+- **Sources for niche markets** (`bibu-niche-data-finder`): 3 to 5 reliable sources for the companies the database covers poorly, and how to bring them into Bibu.
+- **What your buyers say** (`bibu-persona-insights-analysis`): Your sales calls turned into a buyer profile, counted targeting and email angles in their own words.
+- **Opportunities in your calls** (`bibu-call-opportunity-detector`): The buying signals in your calls, ranked and tied to your deals and to who to contact next.
+
+### Strategy
+
+- **Define your ideal customer** (`bibu-icp-definer`): 2 to 4 precise targets built from your best customers, as Bibu filters with counts.
+- **Target the right people** (`bibu-persona-definer`): Who to contact in your target companies, as Bibu filters counted before any spend.
+- **Shape your offer** (`bibu-offer-definer`): Your product rewritten as a short, credible offer, ready for your email sequences.
+- **Pin down a company’s problems** (`bibu-pain-identifier`): A prospect’s likely problems, backed by evidence, with the first line of your email.
+- **Spot buying signals** (`bibu-trigger-finder`): The events that make a prospect ready to buy, caught as they happen, with the right opening line.
+- **Opening line from LinkedIn** (`bibu-linkedin-outbound-angle`): The strongest angle from a prospect’s LinkedIn profile, as a first email and follow-ups.
+
+### Building
+
+- **Find the right people** (`bibu-people-finder`): A shortlist of people who match your target, each one kept for a clear reason.
+- **Find target companies** (`bibu-company-finder`): The companies worth targeting, with their fresh buying signals, then the right people to reach inside them.
+- **Build a prospect list** (`bibu-list-builder`): Prospects picked one by one, each with a verified email and a reason to write, as a CSV or in a campaign.
+- **Design the campaign** (`bibu-outbound-campaign-architect`): Segments, sequence, volume, sending addresses and start date worked out, then the campaign created in Bibu.
+- **Extract the contacts of a website** (`bibu-website-scraper`): From a directory or exhibitor list, a clean file with checked addresses, imported free into Bibu.
+- **Build an n8n workflow** (`bibu-n8n-workflow-builder`): An n8n workflow ready to import, that sends Bibu replies, deals and signals into your tools.
+- **Results deck** (`bibu-slide-deck-builder`): An editable PowerPoint deck of your campaigns, with the real figures of your Bibu account.
+- **Briefs for your agent** (`bibu-prompt-engineering`): Clear briefs to target, sort, write and reply, tested on your real Bibu data.
+
+### Calls
+
+- **Cold call script** (`bibu-cold-call-script`): An HTML page that guides each call, with the lead’s Bibu context and their likely answers.
+
+### Review
+
+- **Email refiner** (`bibu-copywriting-refiner`): Every part of your email checked, then one corrected version that fixes it all at once.
+- **Test a go-to-market idea** (`bibu-gtm-action-thinker`): Your go-to-market idea tested, improved, then turned into a costed plan in Bibu.
+- **CRM and Bibu duplicates** (`bibu-crm-duplicate-detector`): Duplicates between your CRM and Bibu found, so nobody is emailed twice and no customer gets a cold pitch.
+- **Fix an n8n workflow** (`bibu-n8n-debugger`): The exact cause of an n8n error on Bibu’s API or webhooks, and the fix, node by node.
+
+<!-- skills:end -->
+
+## Help
+
+- Docs: [meetbibu.com/docs](https://meetbibu.com/docs)
+- Contact: arthur@meetbibu.com
+- [Privacy policy](https://meetbibu.com/privacy) and [terms of use](https://meetbibu.com/terms)
+
+## License
+
+The skills and the files of this repository are under the MIT license. Bibu's service is under its [terms of use](https://meetbibu.com/terms).

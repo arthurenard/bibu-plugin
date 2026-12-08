@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "bibu": { "type": "http", "url": "https://meetbibu.com/mcp" }
+  }
+}
