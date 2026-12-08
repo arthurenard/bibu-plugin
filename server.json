@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.meetbibu/bibu",
+  "title": "Bibu",
+  "description": "E-mail outreach infrastructure for AI agents: people, checked emails, mailboxes, sending, replies.",
+  "version": "2.0.0",
+  "websiteUrl": "https://meetbibu.com",
+  "icons": [{ "src": "https://meetbibu.com/apple-icon.png", "mimeType": "image/png", "sizes": ["180x180"] }],
+  "remotes": [{ "type": "streamable-http", "url": "https://meetbibu.com/mcp" }]
+}
