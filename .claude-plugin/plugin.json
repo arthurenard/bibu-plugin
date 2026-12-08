@@ -9,6 +9,9 @@
   },
   "homepage": "https://meetbibu.com",
   "privacyPolicyUrl": "https://meetbibu.com/privacy",
+  "termsOfServiceUrl": "https://meetbibu.com/terms",
+  "documentationUrl": "https://meetbibu.com/docs",
+  "supportUrl": "mailto:arthur@meetbibu.com",
   "repository": "https://github.com/arthurenard/bibu-plugin",
   "license": "MIT",
   "keywords": [
