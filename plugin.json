@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bibu",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Bibu, the e-mail outreach infrastructure for AI agents: people and their checked work emails, warmed-up sending addresses, sending and replies. Bibu's MCP server plus 38 outbound skills.",
   "author": { "name": "Bibu", "url": "https://meetbibu.com" },
   "homepage": "https://meetbibu.com",
