@@ -28,7 +28,7 @@ This skill goes from the people in the account to the `people` payload of `add_p
   verified contacts it may take and what the month has left, and run it after the person's yes with an
   `idempotency_key`. A `job_id` in the answer means more results come with `get_email_job`.
 - The person's own contacts go in directly at step 6. For their job title and law mark, `find_people` with
-  `items: [{"email": "<address>"}]` and `detail: "full"` (counts toward the month's people search) is optional but recommended;
+  `items: [{"email": "<address>"}]` and `detail: "full"` (counts toward the month's people found) is optional but recommended;
   without it, ask the person which countries those contacts are in before applying step 2.
 - Events: if the list was built on something that happened (a fundraise, a job ad, a new role), take each event's
   date and link from the list or from the person, and match it on the company domain or the person's name.

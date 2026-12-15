@@ -23,15 +23,15 @@ and emails, checks addresses and sends.
 
 ## Step 1. Measure what Bibu already covers (free first)
 
-1. `get_plan`: plan status, the people search left this month, and whether people search (`people`) and
-   the email finder (`contacts`) are on. They decide which import routes below are open.
+1. `get_plan`: plan status, the people left this month, and whether the plan's people and email finder is on
+   (`people`, `contacts`). It decides which import routes below are open.
 2. `list_filter_values` with `field: "industry"` and a `query` built from the niche's words. Note the closest values
    and how wide each one is.
 3. `count_people` three times, writing each total down:
    - the closest `industries` with `countries` (and `company_size` if it matters);
    - `keywords` naming the trait, with `countries`;
    - the best of the two with the target `job_titles` or `seniority`.
-4. Read a sample before judging. Tell the person a sample of 25 may count up to 25 people of the month's people search (or run
+4. Read a sample before judging. Tell the person a sample of 25 may count up to 25 people of the month's people found (or run
    `search_people` with `quote_only: true` to show it), then `search_people` with the best filters, `limit: 25`,
    `detail: "concise"`. Read each `company` and `why` and count how many companies truly belong to the niche.
 
@@ -77,7 +77,7 @@ Keep 3 to 5 sources that each bring a different trait. Drop the ones that overla
 
 1. Clean the list: one row per company, the website domain where shown, an ISO country code.
 2. Show the person how many companies you will resolve; on a long list run `find_companies` with
-   `quote_only: true` first, since each company new to the account counts one of the month's people search. Then
+   `quote_only: true` first, since each company new to the account counts one of the month's people found. Then
    `find_companies` with `items` of `{ "domain": "…" }`, or `{ "name": "…", "country": "FR" }` when no domain is
    known, up to 100 a call. Report found and not found.
 3. `count_people` with `company_domains` (the found domains) and the role filters (`job_titles`, `seniority`,
@@ -95,7 +95,7 @@ Keep 3 to 5 sources that each bring a different trait. Drop the ones that overla
    nothing). Keep `deliverable`. Leave out `undeliverable`, and `risky` unless the person accepts the bounce risk on
    a handful.
 2. To see a person's current job and law mark, `find_people` with `items` of `{ "email": "…" }` and
-   `detail: "concise"` (a person new to the account counts one of the month's people search).
+   `detail: "concise"` (a person new to the account counts one of the month's people found).
 3. Import them with `add_people_to_campaign` into a campaign (`campaign_id`; `create_campaign` makes one, paused):
    each person's `email`, `first_name`, `last_name`, `company_name`, `company_domain`, `country` and the `emails` you
    wrote for them (plain text, 50 to 120 words, one ask, no link in the first; follow-ups shorter, without a
@@ -134,6 +134,6 @@ Calls that need a yes: each, with its count or quote
 - Every person found in Bibu carries `law.email`: `consent_required` means no cold email; `published_address_only`
   and `company_address_only` limit which address may be used. A contact imported without `find_people` shows no
   mark: tell the person to judge its country's rule. Bibu blocks nothing; the person decides.
-- Large `find_companies` or `search_people` runs use the month's people search; `find_emails` and `check_emails` take
+- Large `find_companies` or `search_people` runs use the month's people found; `find_emails` and `check_emails` take
   verified contacts; `add_people_to_campaign` sends. Show the count or quote first and wait for an explicit yes.
 - Next steps: `bibu-deep-company-analyser` for the best accounts found, `bibu-market-research-edp` for the proof points.

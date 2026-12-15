@@ -38,7 +38,7 @@ aside for answers.
 
 ## Step 2. Hold it against the account (free reads)
 
-- `get_plan`: plan status, domains and their status, verified contacts left, people search left, next charge.
+- `get_plan`: plan status, domains and their status, people and emails left this month, next charge.
   `list_mailboxes` with `limit: 100`: how many addresses are `ready` or still `warming`.
 - History: `list_campaigns` with `limit: 25`, `get_campaign` on the ones close to this idea, and
   `list_conversations` with `deal_stages` and `limit: 100` to see what replied and what became a meeting. Use only
@@ -80,7 +80,7 @@ Then choose one variant or a mix, and justify it in three lines.
 **Targeting.** The exact `count_people` filters (`job_titles`, `seniority`, `department`, `industries`,
 `company_size`, `countries`, `keywords`, `company_domains`, `exclude_person_ids`…) with each total; when the idea
 rests on an event, the companies you found, each with its date and link. Before buying, read a sample: tell the
-person it may count up to 25 people of the month's people search, then `search_people` with `limit: 25` and `detail: "concise"`,
+person it may count up to 25 people of the month's people found, then `search_people` with `limit: 25` and `detail: "concise"`,
 and judge the fit yourself.
 
 **Volume.** People × emails each ÷ sending days = emails a day. Each ready address sends up to 30 a day (10 on its
@@ -90,8 +90,8 @@ is 90 a day: 3 addresses, so one domain at full speed; take two for the ramp and
 **Time.** New addresses warm up for 30 days before they send any of your emails. If the plan needs new ones, give
 the first sending date. Use the warm-up for lists, research and writing.
 
-**Money.** `get_prices` and `get_plan` (free): work out the domains the plan needs, the data option (people search
-and email finder in one) if people or emails must be found, and the monthly price. Only the person changes the plan:
+**Money.** `get_prices` and `get_plan` (free): work out the domains the plan needs, its option (people and
+email finder) if people or emails must be found, and the monthly price. Only the person changes the plan:
 give them the price and send them to their Plan page (`plan_url`). Never present the change as done.
 
 **Campaigns.** One campaign per segment or angle, so results read cleanly. For each: `create_campaign` with `name`,

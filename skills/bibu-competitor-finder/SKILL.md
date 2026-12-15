@@ -21,7 +21,7 @@ Bibu has no AI model and never judges a company or a reply.
 
 ## Step 1. Start from what prospects already said (free)
 
-1. `get_plan`: people search left.
+1. `get_plan`: people left this month (`month.people.left`).
 2. If campaigns have run: `list_conversations` with `deal_stages: ["new", "not_interested", "lost", "interested"]`
    and `limit: 100` (`new` holds threads nobody staged yet), then `get_conversation` on the threads that name
    another product, an agency or an in-house way of working. Count how often each name appears. These are the
@@ -44,7 +44,7 @@ Rank the alternatives by how often they appear in the account's threads (step 1)
 Find names with your own web research: comparison and alternatives pages, review sites, the rivals' own "vs" pages,
 job ads that list tools. In Bibu, `search_companies` with `limit: 100` and `filters` of `keywords` that describe
 the category, `industries` and `countries` surfaces local or small rivals the web hides; show the person that each
-company new to the account counts one of the month's people search (or quote it with `quote_only: true`). `find_companies`
+company new to the account counts one of the month's people found (or quote it with `quote_only: true`). `find_companies`
 with `items` of `{ "domain": "…" }` resolves the names you already have.
 
 ## Step 3. A card for each main rival

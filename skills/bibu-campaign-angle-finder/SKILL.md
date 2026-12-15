@@ -90,7 +90,7 @@ should not overlap.
    `get_prices`, tell the person, and send them to their Plan page (`plan_url` from `get_plan`).
    Only they change the plan.
 5. Optional: `search_people` with one slice's `filters`, `limit: 10` and `detail: "concise"`, to show a
-   few real people and their `law` marks. Say first that new people count toward the month's people search. Nobody
+   few real people and their `law` marks. Say first that new people count toward the month's people found. Nobody
    whose `law.email` is `consent_required` goes into a campaign; if many carry it, change the
    `countries` of that slice.
 6. For the moment-based angle, the slice is a list of companies, not a filter: Bibu does not track these

@@ -34,7 +34,7 @@ For every transcript, note in a working table:
 
 If the company's size or industry is not said in the call, you may look it up in Bibu:
 `find_companies` with `items` (each `{ "domain": "..." }` or `{ "name": "...", "country": "FR" }`).
-Run it first with `quote_only: true` and say what it takes from the month's people search. Never guess a company's
+Run it first with `quote_only: true` and say what it takes from the month's people found. Never guess a company's
 size from the tone of a call.
 
 ## 2. Read each call for these points
@@ -84,7 +84,7 @@ For each buyer type worth emailing:
 4. `count_people` with those `filters`. Adjust until the number is worth a campaign but still narrow;
    show each version and its `total`.
 5. If the person wants to see faces, `search_people` with the filters, `limit: 10` and
-   `detail: "concise"`. Say first that new people count toward the plan's people search. Read each
+   `detail: "concise"`. Say first that new people count toward the month's people found. Read each
    person's `law.email`: where it says `consent_required`, cold email is not allowed, so drop that
    country from the filters or tell the person; `published_address_only` and
    `company_address_only` limit which address may be used.

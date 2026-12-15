@@ -24,8 +24,8 @@ Reuse an ICP from the conversation (bibu-icp-definer) and ask only for what is m
 
 ## Step 1: read the plan
 
-`get_plan`. Each company new to the account counts one of the month's people search (`month.people.left`), as each person does.
-`people` says whether people search is on: company searches need it too. It counts from the plan's first month,
+`get_plan`. Each company new to the account counts one of the month's people found (`month.people.left`), as each person does.
+`people` says whether the plan's people and email finder is on: company searches need it too. It counts from the plan's first month,
 while the addresses warm up. If `status` is `past_due`, finding is stopped until the person pays on `plan_url`.
 
 ## Step 2: write the company filters
@@ -51,7 +51,7 @@ records. Each record gives `id`, `name`, `domain`, `linkedin_url`, `industry`, `
 - `total` far above the need: add a `keywords` term, drop a size band, narrow the places, split into separate
   segments.
 - `total` far below: widen the size by a band, add neighbouring sectors from `list_filter_values`, remove a keyword.
-- Many of the ten are wrong: fix the filters now. Pulling more of a bad search only spends the month's people search.
+- Many of the ten are wrong: fix the filters now. Pulling more of a bad search only spends the month's people found.
 
 Before a pull of several pages, call `search_companies` with `quote_only: true` and your `limit`, show the person
 what it takes of the month, and wait for their yes. Then page with `search_id` and `cursor`, `limit` up to 100, and
@@ -110,7 +110,7 @@ If the person names clients or competitors who must never be emailed, offer to a
 2. The numbers: `total` matched, pulled, kept, maybe, dropped (reasons grouped with a count).
 3. The account table: name, domain, sector, size, country, why it fits (one line of yours), and the recent
    event when there is one (what happened, date, link).
-4. What the work took of the month's people search and what is `left`.
+4. What the work took of the month's people found and what is `left`.
 5. The next step: the people to reach in the keepers, with bibu-people-finder.
 
 ## Guardrails

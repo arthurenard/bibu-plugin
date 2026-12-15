@@ -20,12 +20,12 @@ tools and do all the judging. Bibu has no AI model and never rates an account.
 
 ## Step 1. Check the account and the company (free or nearly)
 
-1. `get_plan`: people search left, whether the email finder is on (`contacts`).
+1. `get_plan`: people and emails left this month, whether the plan's people and email finder is on (`contacts`).
 2. `list_blocklist` with `query` set to the domain and `limit: 25`. If the company is on it (a client, a
    competitor, an unsubscribe), stop and tell the person.
 3. `find_companies` with `items: [{ "domain": "…" }]` (or `{ "name": "…", "country": "FR" }`, or
    `{ "linkedin_url": "…" }`). It returns the company's id, name, domain, industry, size, country and city. A company
-   new to the account counts one of the month's people search.
+   new to the account counts one of the month's people found.
 
 ## Step 2. Read the company's public pages
 
@@ -56,7 +56,7 @@ Bibu does not track company news: the dates come from your own reading and from 
 
 1. `count_people` with `filters: { "company_domains": ["<domain>"] }`, then again with the roles that fit the
    offer (`seniority`, `department`, `job_titles`). Free.
-2. Tell the person how many people a search may count of the month's people search, then `search_people` with the same filters,
+2. Tell the person how many people a search may count of the month's people found, then `search_people` with the same filters,
    `limit: 100`, `detail: "full"`; page with `cursor` only if needed.
 3. Pick three to five people and give each a part:
    - **owner of the budget** (signs or refuses);
@@ -67,7 +67,7 @@ Bibu does not track company news: the dates come from your own reading and from 
 5. Check history: `list_conversations` with `person_id` and `limit: 25` for each pick. A past thread changes the
    approach; say so.
 6. Emails, once the person agrees on the picks: `find_emails` with `items` of `{ "person_id": "per_…" }`. It needs
-   the email finder: run it with `quote_only: true`, show the count, wait for a yes, then run it with an
+   the plan's people and email finder: run it with `quote_only: true`, show the count, wait for a yes, then run it with an
    `idempotency_key` (a `job_id` answer: `get_email_job`).
 
 ## What you hand back

@@ -27,10 +27,10 @@ judgment, shown to the person.
 `get_plan`, then note:
 
 - `status`: `past_due` stops finding until the person pays on `plan_url`; `none` means a plan comes first.
-- `contacts` and `month.contacts.left`: `find_emails` and `check_emails` need the email finder. Each
+- `contacts` and `month.contacts.left`: `find_emails` and `check_emails` need the plan's people and email finder. Each
   address found and checked deliverable takes one unit, and so does each new address of the person's checked. Without
   the option or units left, stop at the people stage and say so.
-- `month.people.left`: the people search left this month.
+- `month.people.left`: the people left this month.
 - `warm_until`: when the first addresses send. The options count from the plan's first month, during the warm-up.
   Units a month leaves unused carry over.
 
@@ -55,7 +55,7 @@ bibu-company-finder.
    country. Keep, for each one, the company's website domain, what happened, the date and the link. Without web
    access, ask the person for the companies they noticed.
 2. An event at a company: `find_companies` with `items` of `{ "domain": "..." }` (up to 100 a call; each company new
-   to the account counts one of the month's people search). Judge them, then `search_people` with `company_domains` set to the
+   to the account counts one of the month's people found). Judge them, then `search_people` with `company_domains` set to the
    keepers plus the role filters.
 3. An event about a person (a new job, for instance): look them up with `find_people` (`items` with their
    `linkedin_url`, or `first_name`, `last_name` and `company_domain`; `detail: "concise"`).
@@ -63,7 +63,7 @@ bibu-company-finder.
 Ideas for which events fit an offer: bibu-trigger-finder.
 
 Before any search that pulls more than a page or two, call it once with `quote_only: true`, show the person what it
-takes of the month's people search, and wait for their yes.
+takes of the month's people found, and wait for their yes.
 
 ## Step 3: judge, and keep a reason to write
 
@@ -121,7 +121,7 @@ that start is a separate yes. Mailboxes, volume and dates: bibu-outbound-campaig
 - The list in one line: who, why now, how many.
 - Funnel: matched, pulled, kept, removed (by reason: law, blocklist, already in a campaign), emails found, risky,
   not found.
-- Units taken: people (people search), verified contacts, and what each has `left`.
+- Units taken: people found, emails found, and what each has `left`.
 - Law notes per country (`law.duties`: postal address, `<ADV>` prefix, notice line) for whoever writes the emails.
 - The file name and row count, or the campaign id and how many people `add_people_to_campaign` added and refused
   (with why).

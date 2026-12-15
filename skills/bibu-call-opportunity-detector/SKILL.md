@@ -66,7 +66,7 @@ label in one line. If a call holds both buying and blocking signals, say so.
 2. For each opportunity, find the person in Bibu. Use `find_people` with `items` built from what the
    call gives: `{ "email": "..." }`, `{ "linkedin_url": "..." }`, or an object with `first_name`,
    `last_name` and `company_domain`; and `detail: "concise"`. Run it first with `quote_only: true`:
-   new people count toward the plan's people search. Up to 100 items a call.
+   new people count toward the month's people found. Up to 100 items a call.
 3. `list_conversations` with `person_id` and `limit: 25`: is there an email thread, and at what
    deal `stage`?
 4. When there is a thread, prepare an `update_deal` with its `conversation_id`, the `stage` the call

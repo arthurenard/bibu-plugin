@@ -21,11 +21,11 @@ Bibu returns named people's business contact details: name, job title, company, 
 
 ## Install
 
-**Claude Code**
+**Claude Code**, in a terminal
 
-```
-/plugin marketplace add arthurenard/bibu-plugin
-/plugin install bibu@bibu
+```bash
+claude plugin marketplace add arthurenard/bibu-plugin
+claude plugin install bibu@bibu
 ```
 
 **Gemini CLI**
@@ -43,11 +43,11 @@ copilot plugin install bibu@bibu
 
 **VS Code**: [add Bibu's MCP server](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bibu%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmeetbibu.com%252Fmcp%2522%257D).
 
-**Claude, ChatGPT, Cursor and other assistants**: add the MCP server `https://meetbibu.com/mcp`. The steps for each assistant are in [Bibu's docs](https://meetbibu.com/docs). Each skill is also a download on [meetbibu.com/skills](https://meetbibu.com/skills).
+**Claude, ChatGPT, Grok Build (Cursor) and other assistants**: add the MCP server `https://meetbibu.com/mcp`. The steps for each assistant are in [Bibu's docs](https://meetbibu.com/docs). Each skill is also a download on [meetbibu.com/skills](https://meetbibu.com/skills).
 
 ## Sign in
 
-The first tool call opens Bibu's sign-in page in your browser. There you choose what your agent may do: read only, or also campaigns, sending, webhooks and billing. You change it later on Bibu's "Connect your agent" page.
+The first tool call opens Bibu's sign-in page in your browser. There you choose what your agent may do: read only, or also data (finding people, emails and phone numbers), campaigns, sending and webhooks. You change it later on Bibu's "Connect your agent" page.
 
 ## Skills
 

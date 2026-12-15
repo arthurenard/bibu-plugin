@@ -28,15 +28,15 @@ A vague target ("decision makers in tech") gets a concrete reading from you, wri
 
 ## Step 1: read the account
 
-1. `get_plan`. Note `month.people.left` (the people search left this month; null means no limit) and
+1. `get_plan`. Note `month.people.left` (the people left this month; null means no limit) and
    `price.people_per_month` (how many people the plan's addresses reach in a month at three emails each). If
    `status` is `past_due`, finding is stopped until the person pays on `plan_url`: tell them and stop. If it is
-   `none`, counting is free, but pulling people draws on a plan's people search, so a plan comes first: work one out
-   from `get_prices` (domains and the data option: people search and email finder), give the person the price, and send them to their
+   `none`, counting is free, but pulling people draws on a plan's people and email finder, so a plan comes first: work one out
+   from `get_prices` (domains, and the option, people and email finder), give the person the price, and send them to their
    Plan page (`plan_url`) to start it. Only they can (bibu-outbound-campaign-architect sizes it).
 2. Collect what to leave out:
    - `list_blocklist` (`limit`, `cursor`): domains on it go into `exclude_company_domains`, so the search does not
-     spend the month's people search on people Bibu will refuse later.
+     spend the month's people found on people Bibu will refuse later.
    - People already worked: for each relevant campaign from `list_campaigns` (`limit`), `list_campaign_people`
      (`campaign_id`, `limit`, `detail: "concise"`) gives each one's `person_id` for `exclude_person_ids`.
 
@@ -96,7 +96,7 @@ Put each person in keep, maybe or drop, with a short reason in your own words. U
 it does not tell you, write "unclear from the record" instead of filling the gap.
 
 If a large share of the first page lands in drop, the filters are wrong, not the people: go back to Step 3 before
-pulling more. Every person new to the account counts against the month's people search, misfits included.
+pulling more. Every person new to the account counts against the month's people found, misfits included.
 
 ## Step 5: pull the rest
 

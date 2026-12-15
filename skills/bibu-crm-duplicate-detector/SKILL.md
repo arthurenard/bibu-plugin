@@ -83,7 +83,7 @@ variants only ever count as weak evidence.
   related companies rather than a duplicate: report them as a group.
 
 To tie a CRM contact to Bibu's own id, `find_people` with `items` (`email`) and `detail: "concise"` returns who is
-behind an address. A person new to the account counts toward the month's people search: run it with `quote_only: true`
+behind an address. A person new to the account counts toward the month's people found: run it with `quote_only: true`
 first, tell the person the count, then run it with an `idempotency_key` after their yes. Skip it when the email keys
 already match.
 

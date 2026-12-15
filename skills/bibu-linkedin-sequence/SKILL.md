@@ -23,7 +23,7 @@ pastes the messages into LinkedIn themselves.
 
 - `get_account`.
 - `find_people` with `items: [{"linkedin_url": "<link>"}]` (or `first_name`, `last_name`, `company_domain`) and
-  `detail: "full"`. Someone already in the account counts nothing; a new person counts one of the month's people search.
+  `detail: "full"`. Someone already in the account counts nothing; a new person counts one of the month's people found.
 - Keep: `job_title`, `seniority`, `department`, `company` (name, industry, size, country), `why` (the filters they
   met), `law`, and `location.time_zone`.
 - A recent event at their company, if the person knows one or you can read the company's public news: keep its date

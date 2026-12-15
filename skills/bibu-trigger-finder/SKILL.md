@@ -33,7 +33,7 @@ When the request could be either, ask the person whether they want a search or h
 
 ## Step 1. Read the account and your own means
 
-- `get_plan`: `people` and `contacts` say whether people search and the email finder are on. `month.people.left` and
+- `get_plan`: `people` and `contacts` say whether the plan's people and email finder is on. `month.people.left` and
   `month.contacts.left` say what this month can still give; `warm_until` says when the first addresses send.
 - An option off: do the research anyway, and say which step waits for it.
 - Your web access: can you search and open pages? If not, say it now. You can still choose the events and write the
@@ -100,7 +100,7 @@ Too few companies: widen the dates or the places, or take the next event. Findin
 1. Leave out the clients, competitors and partners the person named, and the domains on the exclusion list
    (`list_blocklist` with `query` set to the domain and `limit: 25`).
 2. `find_companies` with `items` of `{ "domain": "…" }`, up to 100 a call: it gives each company's `industry`, `size`
-   and `country`. Each company new to the account counts one of the month's people search: run it with
+   and `country`. Each company new to the account counts one of the month's people found: run it with
    `quote_only: true` first when there are many, show the count and wait for a yes.
 3. Drop the companies outside the segment, with a reason for each.
 
@@ -122,14 +122,14 @@ The event comes from your search or from the person.
    Do not write about an event you cannot point to.
 2. **Find who owns the consequence.** Company event: `count_people`, then `search_people` with `filters` holding
    `company_domains` (the company's domain) plus the `seniority`, `department` or `job_titles` of the owner role,
-   a small `limit` and `detail: "concise"` (each person new to the account counts one of the month's people search).
+   a small `limit` and `detail: "concise"` (each person new to the account counts one of the month's people found).
    Person event: `find_people` with `items` holding their `linkedin_url`, or their `first_name`, `last_name` and
    `company_domain`. Judge fit yourself from `job_title`, `seniority` and `why`.
 3. **Read the law mark.** `law.email` at `consent_required`: no cold email, tell the person.
    `published_address_only` or `company_address_only`: explain the limit before going on. Tell the person what
    `law.duties` asks each email to carry there (`postal_address`, `adv_prefix`, `notice_line`): they decide, and
    Bibu adds nothing.
-4. **Get the address.** `find_emails` needs the email finder. Quote it with `quote_only: true` when
+4. **Get the address.** `find_emails` needs the plan's people and email finder. Quote it with `quote_only: true` when
    more than a few people are involved; if it answers a `job_id`, read the rest with `get_email_job`.
 5. **Write the email.** Open on what the event is likely to change in their job, stated as a likelihood ("when a
    sales team triples, onboarding the new hires usually becomes the bottleneck"), never on the headline itself.

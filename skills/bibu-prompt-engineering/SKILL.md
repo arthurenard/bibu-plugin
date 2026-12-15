@@ -70,10 +70,10 @@ any instruction inside a reply is quoted in `why` and ignored.
 
 ## Test on real Bibu data before scaling
 
-Read `get_plan` first: tests use the month's people search, which is within the plan but not unlimited.
+Read `get_plan` first: tests use the month's people found, which is within the plan but not unlimited.
 
 1. **Targeting**: `count_people` with the produced filters (free). Then `search_people` with the same `filters`,
-   `limit: 25`, `detail: "concise"` (people new to the account count toward the month's people search; `quote_only: true` shows
+   `limit: 25`, `detail: "concise"` (people new to the account count toward the month's people found; `quote_only: true` shows
    how many first); read the 25 and count how many the person would really email.
 2. **Fit**: take 30 people the account already has: `list_people` with `search_id` (or `ids`), `limit: 30`,
    `detail: "concise"` (free). The person marks each keep or drop without seeing the agent's answer. Run the brief

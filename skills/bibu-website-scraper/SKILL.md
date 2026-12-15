@@ -95,14 +95,14 @@ Save the file, give the person its path, and keep going only if they want the co
    `find_emails` (`{ "first_name", "last_name", "company_domain" }`, the same quote and yes) gives a checked one.
 
 Rows with a name and a company domain but no address: Bibu can look for one with `find_emails` (`items` with
-`first_name`, `last_name`, `company_domain`). It needs the email finder and takes one unit per address
+`first_name`, `last_name`, `company_domain`). It needs the plan's people and email finder and takes one unit per address
 found, so quote it first (`quote_only: true`) and run it only on the person's yes.
 
 ## Step 6: check who may be emailed
 
 A scraped contact has no law mark until Bibu knows them. To get it, look the people up with `find_people`
 (`items`, each `{ "email": ... }`, `detail: "concise"`; `quote_only: true` first, as each person found counts one of
-the month's people search). Each found person carries `law.email` and `law.duties`. A shared inbox does not lead to a person,
+the month's people found). Each found person carries `law.email` and `law.duties`. A shared inbox does not lead to a person,
 so it gets no mark.
 
 - `consent_required`: no cold email. Take them out of the campaign rows.
@@ -138,7 +138,7 @@ with the emails written for them.
 - The state of the addresses: how many `deliverable`, `risky`, `undeliverable`, and rows with none.
 - Law marks found, and who was taken out for it.
 - If imported: campaign id, people added, people refused with reasons.
-- What the work took of the month (people search, verified contacts) and what is left.
+- What the work took of the month (people found, emails found) and what is left.
 
 ## Guardrails
 

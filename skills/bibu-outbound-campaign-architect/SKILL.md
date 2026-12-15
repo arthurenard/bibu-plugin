@@ -94,7 +94,7 @@ If the plan is short, or there is none (`status` `none`):
 1. `search_domains` with `keywords` (the brand) or `names`: free `.com` names that look like the brand but are never
    its main domain.
 2. From `get_prices`, work out the plan it needs: the number of domains (and each one's kind, `google` or
-   `microsoft`), the data option (people search and email finder in one) if people or emails must be found, and its monthly price. Show the person.
+   `microsoft`), its option (people and email finder) if people or emails must be found, and its monthly price. Show the person.
 3. Only the person changes the plan, on their Plan page (`plan_url`): send them there with the domains, the
    options, the free names from step 1 to type in, and the real name that signs. You never buy or change the plan.
    Once they say it is done, read `get_plan` again.
@@ -102,7 +102,7 @@ If the plan is short, or there is none (`status` `none`):
 ## Step 5: date the start
 
 - New addresses: ready about 30 days after the plan starts or grows (`warm_from` per mailbox, `warm_until` for the
-  plan). The data option counts from the plan's first month, during the warm-up.
+  plan). The people and email finder counts from the plan's first month, during the warm-up.
 - Use the warm-up to work: search and judge people, write the emails, prepare the campaigns. Find emails once the
   contacts option is live (bibu-list-builder).
 - The first days after warm-up send less (10, then 5 more a day per address): plan the first week lighter.
