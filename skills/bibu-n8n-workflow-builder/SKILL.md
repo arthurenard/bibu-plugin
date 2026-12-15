@@ -1,11 +1,11 @@
 ---
 name: bibu-n8n-workflow-builder
-description: Designs and writes importable n8n workflow JSON around Bibu's REST API (/api/v2, API key) and Bibu's signed webhooks, so the person's own tools get what happens in Bibu - replies pushed to their CRM or team chat, deal stages mirrored in a pipeline, bounces and unsubscribes flagged, customers kept on the blocklist, hot signals posted to a channel. Bibu connects to no destination itself; this skill builds the bridge in the person's n8n. Use it when someone says "build an n8n flow for Bibu replies", "send Bibu replies to HubSpot", "post hot signals in Slack", "sync deal stages to our CRM", "crée un workflow n8n pour Bibu", "envoie les réponses Bibu dans mon CRM", "branche les webhooks Bibu sur n8n". It never sends emails or starts campaigns from n8n without the person's explicit decision.
+description: Designs and writes importable n8n workflow JSON around Bibu's REST API (/api/v2, API key) and Bibu's signed webhooks, so the person's own tools get what happens in Bibu - replies pushed to their CRM or team chat, deal stages mirrored in a pipeline, bounces and unsubscribes flagged, customers kept on the blocklist. Bibu connects to no destination itself; this skill builds the bridge in the person's n8n. Use it when someone says "build an n8n flow for Bibu replies", "send Bibu replies to HubSpot", "post Bibu replies in Slack", "sync deal stages to our CRM", "crée un workflow n8n pour Bibu", "envoie les réponses Bibu dans mon CRM", "branche les webhooks Bibu sur n8n". It never sends emails or starts campaigns from n8n without the person's explicit decision.
 ---
 
 # n8n workflows on Bibu
 
-Bibu raises an event for everything that happens (a reply, a bounce, a deal moved, a signal found) and exposes every
+Bibu raises an event for everything that happens (a reply, a bounce, a deal moved) and exposes every
 operation over REST. It pushes nothing into a CRM or a chat. This skill builds the n8n workflow that does it, as JSON
 the person imports with Workflows, then Import from file or paste.
 
@@ -23,11 +23,12 @@ the person imports with Workflows, then Import from file or paste.
 - Base URL `https://meetbibu.com/api/v2`. Every request carries `Authorization: Bearer bibu_...`. In n8n, create a
   Header Auth credential named "Bibu API key" (name `Authorization`, value `Bearer bibu_...`) and use it on each
   HTTP Request node with Generic credential type, Header Auth.
-- Keys are made on the person's "Connect your agent" page, shown once, scope `read` or `full`, 10 per account. Use
-  one key per workflow; a read key for flows that only read.
+- Keys are made on the person's "Connect your agent" page, shown once, 10 per account. Every key reads; the
+  person turns on its other jobs one by one (`data`, `campaigns`, `sending`, `webhooks`). Use one key per workflow,
+  with only the jobs it needs; a read-only key for flows that only read.
 - 120 requests a minute per key; past it `429` with `Retry-After`. Prefer list calls (up to 100 per page) to
   per-item calls.
-- Calls that use the plan, charge the card or send email need an `Idempotency-Key` header (8 to 200 characters).
+- Calls that use the plan or send email need an `Idempotency-Key` header (8 to 200 characters).
   Derive it from the content, so a re-run sends the same key: the same key with another body answers `422`.
 - Errors are `{ "error": { "code", "key", "message", "next_step", "field" } }`. Branch on `key`, show `next_step`.
 - Useful routes: `GET /events` (`types`, `since`, `cursor`, `limit` up to 500), `GET /conversations/{id}`,
@@ -39,7 +40,7 @@ the person imports with Workflows, then Import from file or paste.
   `subject` (the reply text is read with `GET /conversations/{id}`). `deal.updated` data: `conversation_id`,
   `person_id`, `campaign_id`, `stage`, `previous_stage`, `note`. Other types: `auto_reply.received` (`back_on`),
   `bounce.received`, `unsubscribe.received`, `email.sent`, `follow_up.due`, `person.finished`, `campaign.paused`,
-  `mailbox.problem`, `email_job.done`, `plan.past_due`, `signal.found`.
+  `mailbox.problem`, `email_job.done`, `plan.past_due`.
 - Webhook deliveries carry `Bibu-Signature: t=<unix>,v1=<hex>` (HMAC-SHA256 of `<t>.<raw body>` with the secret)
   and `Bibu-Event-Id`. A 2xx answer counts as received; anything else is retried after 1 min, 5 min, 30 min, 2 h,
   6 h and 24 h. n8n lowercases header names.
@@ -108,7 +109,6 @@ Self-hosted n8n needs `NODE_FUNCTION_ALLOW_BUILTIN=crypto` for `require('crypto'
 - **Customers never cold emailed**: a daily schedule reads customer domains from the CRM and calls
   `POST /blocklist` with `values` in batches. This stops their scheduled emails: the person approves before it runs.
 - **Team alerts**: `mailbox.problem`, `campaign.paused` (`reason`), `plan.past_due` to a chat channel.
-- **Hot signals**: `signal.found` posts `what`, the company and `url` to a channel; people decide who to write to.
 - **Own list into a campaign**: rows whose emails were written and approved beforehand go to
   `POST /campaigns/{id}/people` (`people`: `email`, `first_name`, `emails`), with an `Idempotency-Key` hashed from
   the body. Each item answers `ok` or `error.key`: route refusals to a review list. Starting the campaign stays

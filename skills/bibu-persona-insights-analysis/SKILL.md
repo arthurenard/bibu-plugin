@@ -1,13 +1,13 @@
 ---
 name: bibu-persona-insights-analysis
-description: Reads the sales call transcripts the person provides (pasted text, files, or an export from their call recorder) and writes a buyer persona report covering what each type of buyer is trying to fix, the exact words they use, what pushes them to act now, what makes them hesitate. It then turns the findings into Bibu search filters with their people counts, signal watches to consider, and email angles ready for a campaign. Use it when the person says "analyse my sales calls", "what do my buyers say", "build a persona from my calls", "turn my call notes into targeting", or in French "analyse mes appels", "qu'est-ce que disent mes clients", "fais-moi un persona à partir des calls", "transforme mes comptes rendus en ciblage". Bibu stores no calls; the transcripts come from the person.
+description: Reads the sales call transcripts the person provides (pasted text, files, or an export from their call recorder) and writes a buyer persona report covering what each type of buyer is trying to fix, the exact words they use, what pushes them to act now, what makes them hesitate. It then turns the findings into Bibu search filters with their people counts, the buying moments to look for, and email angles ready for a campaign. Use it when the person says "analyse my sales calls", "what do my buyers say", "build a persona from my calls", "turn my call notes into targeting", or in French "analyse mes appels", "qu'est-ce que disent mes clients", "fais-moi un persona à partir des calls", "transforme mes comptes rendus en ciblage". Bibu stores no calls; the transcripts come from the person.
 ---
 
 # Persona insights from sales calls
 
 Sales calls hold the buyer's own words: what hurts, what it costs them, why they took the call this
 month and not last year, and what nearly stopped them. This skill pulls that out, groups it by type
-of buyer, and makes it usable in Bibu: who to search for, which moments to watch, what to write.
+of buyer, and makes it usable in Bibu: who to search for, which moments to look for, what to write.
 
 Bibu does not record or store calls. Work only from what the person hands you.
 
@@ -34,7 +34,7 @@ For every transcript, note in a working table:
 
 If the company's size or industry is not said in the call, you may look it up in Bibu:
 `find_companies` with `items` (each `{ "domain": "..." }` or `{ "name": "...", "country": "FR" }`).
-Run it first with `quote_only: true` and say what it takes from the fair use. Never guess a company's
+Run it first with `quote_only: true` and say what it takes from the month's people search. Never guess a company's
 size from the tone of a call.
 
 ## 2. Read each call for these points
@@ -84,17 +84,18 @@ For each buyer type worth emailing:
 4. `count_people` with those `filters`. Adjust until the number is worth a campaign but still narrow;
    show each version and its `total`.
 5. If the person wants to see faces, `search_people` with the filters, `limit: 10` and
-   `detail: "concise"`. Say first that new people count toward the plan's fair use. Read each
+   `detail: "concise"`. Say first that new people count toward the plan's people search. Read each
    person's `law.email`: where it says `consent_required`, cold email is not allowed, so drop that
    country from the filters or tell the person; `published_address_only` and
    `company_address_only` limit which address may be used.
 
-## 6. Turn "why now" into signal watches
+## 6. Turn "why now" into moments to look for
 
-Map the triggers you found onto what Bibu can watch: `list_signal_types` (optionally with `group`:
-`jobs`, `funding`, `company`, `social`). For each good match, check it with `create_signal_watch`
-(`type`, `filters`, `quote_only: true`) after reading `get_plan`, since watches need the plan's hot
-signals option. Create a watch only when the person says yes; each signal found takes from the month.
+For each trigger the calls show, write how it looks from outside: a job ad for a given role, a new
+leader, a funding round, a new rule. Bibu does not track these events, so say where each one can be
+seen (careers pages, company news, public registers). If you can search the web, check that it shows
+up at real companies in the segment. The bibu-trigger-finder skill turns the best ones into companies
+and people to contact.
 
 ## 7. Email angles
 
@@ -121,8 +122,7 @@ A report in the person's language, as a document they can keep:
 3. What all groups share, and what only one group says.
 4. Pushback ranked by how many calls raised it, with an answer that worked when the calls show one.
 5. Targeting: the filters as a code block per buyer type, with their `count_people` totals.
-6. Signal watches worth starting, each with what `quote_only` says one signal takes and what the
-   month has left.
+6. Moments worth looking for, each with the public source where it shows and the role it touches.
 7. Email angles and sample first emails.
 8. What the next calls should ask, to fill what this set leaves open.
 
@@ -134,6 +134,6 @@ skill to size and sharpen the angles.
 - Quote exactly. Never tidy, merge or invent a quote. Attribute by role, and anonymise companies
   unless the person says otherwise.
 - Transcripts hold personal data about buyers. Keep the report with the person; nothing goes out.
-- Nothing in this skill spends money or sends an email. A signal watch is created only on a yes.
+- Nothing in this skill spends money or sends an email.
 - Counts come from the calls you read and from `count_people`, never from general claims about a
   market.

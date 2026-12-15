@@ -16,7 +16,7 @@ such dataset, and such numbers mix lists, offers and countries that have nothing
 person's. If they ask whether their reply rate is good, say plainly that no honest universal answer
 exists, then show how the campaign compares with their other campaigns and what would move it.
 
-Bibu sends no tracking pixel and rewrites no link, so there is no open or click rate. The signals are
+Bibu sends no tracking pixel and rewrites no link, so there is no open or click rate. What you can read is
 replies, bounces, unsubscribes, deal stages and mailbox health.
 
 ## Read the account (all free)
@@ -68,7 +68,8 @@ Stop at the first broken layer: fixing copy on a campaign that is not delivered 
 3. Is the list right?
    - People whose `email.status` is `risky` or `unknown`: often an imported list that was never
      checked. Propose `check_emails` with those `addresses`, 100 a call: quote first with
-     `quote_only: true` (each address counts toward the fair use) and run it on the person's yes.
+     `quote_only: true` (each new address takes one of the verified contacts) and run it on the
+     person's yes.
    - Replies saying "wrong person", "not my area", "we don't do that": count them; they point to the
      filters, not the copy. Read `why` and `job_title` for the people who replied that way.
    - People whose `law.email` is `consent_required` (cold email not allowed there) or

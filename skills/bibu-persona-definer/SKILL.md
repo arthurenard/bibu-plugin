@@ -24,7 +24,7 @@ Ask for all of it at once:
 ## Step 1. Read the account
 
 - `get_plan`: `price.people_per_month` (how many people the plan's addresses can reach a month at 3 emails each),
-  `month.people.left` (the fair use left for searches), `contacts` (whether emails can be found).
+  `month.people.left` (the people search left), `contacts` (whether emails can be found).
 - `get_account`: the counts, to see whether the account has run campaigns.
 
 ## Step 2. Use the account's own evidence first
@@ -100,7 +100,7 @@ count barely exceeds the larger one, merge them.
 ## Step 6. Check a sample before you trust the filters
 
 `search_people` with the candidate's `filters`, `limit: 25` and `detail: "concise"`. Each person new to the account
-counts one of the month's fair use: say so before the first sample, or show it with `quote_only: true`.
+counts one of the month's people search: say so before the first sample, or show it with `quote_only: true`.
 
 Read every result: `job_title`, `seniority`, `company`, `why`, `law`. Count how many you would really write to. Add
 the patterns behind the misfits to `exclude_job_titles`, or pass their ids in `exclude_person_ids`, and count

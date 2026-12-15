@@ -31,10 +31,10 @@ event, a referral, an old exchange).
 
 ## Step 1. Check the account and the prospect's record
 
-1. `get_plan`: whether the verified contacts option (`contacts`) is on and `month.contacts.left`;
+1. `get_plan`: whether the email finder (`contacts`) is on and `month.contacts.left`;
    `month.people.left` for lookups.
 2. `find_people` with `items` holding the `linkedin_url` (or `first_name`, `last_name` and `company_domain`) and
-   `detail: "full"`. A person new to the account counts one of the fair use. Read `job_title`, `seniority`,
+   `detail: "full"`. A person new to the account counts one of the month's people search. Read `job_title`, `seniority`,
    `department`, `location`, `company` and `law`. If the record and the pasted profile disagree (a new job not
    yet in the record), trust the newer source and say which one you used.
 3. `list_blocklist` with `query` set to the company domain: stop if the company or address is excluded.
@@ -85,7 +85,8 @@ back on the usual problem of someone in their job at that kind of company, and l
   only when an address is found and checked deliverable. For several prospects, quote first with
   `quote_only: true` and ask before running. If it answers a `job_id`, read the rest with `get_email_job`.
 - From the person: if they already have the address, `check_emails` with `addresses` confirms it is deliverable
-  (each address checked counts one of the fair use), and it can be added as their own contact.
+  (each new address checked takes one of the month's verified contacts, as an address found), and it can be added as
+  their own contact.
 
 ## Step 6. Write the email
 

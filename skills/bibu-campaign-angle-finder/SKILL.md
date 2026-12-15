@@ -24,7 +24,7 @@ Ask only for what is missing, in one message:
 
 ## 1. Learn from the account first (free)
 
-1. `get_plan`: the plan's state, `price.sends_per_day`, and whether the hot signals option is on.
+1. `get_plan`: the plan's state and `price.sends_per_day`.
 2. `list_campaigns` with `limit: 100`: past and running campaigns and their `counts`.
 3. For campaigns aimed at a similar buyer: `list_campaign_people` with `campaign_id`, `limit: 5` and
    `detail: "full"` to read the emails that went out, and `list_conversations` with `campaign_id` and
@@ -52,7 +52,7 @@ Each angle must rest on a different problem or a different moment, and reach a d
 market. A useful split, when it fits:
 
 - A daily problem the buyer lives with now.
-- A moment that just happened to their company (later backed by a Bibu signal watch).
+- A moment that just happened to their company, one that can be seen in public news or job ads.
 - A risk or a missed gain they may not have measured.
 
 For every angle, write:
@@ -86,14 +86,16 @@ should not overlap.
 4. Check capacity: people times emails per person, spread over the working days of the campaign,
    against the ready mailboxes from `list_mailboxes` with `limit: 100` (read each `status` and
    `daily_limit`) and the plan's `price.sends_per_day`. If three slices do not fit, say so and suggest
-   running them one after the other, or a larger plan (quote it with `change_plan` and
-   `quote_only: true`).
+   running them one after the other, or a larger plan: work out its domains and price from
+   `get_prices`, tell the person, and send them to their Plan page (`plan_url` from `get_plan`).
+   Only they change the plan.
 5. Optional: `search_people` with one slice's `filters`, `limit: 10` and `detail: "concise"`, to show a
-   few real people and their `law` marks. Say first that new people count toward the fair use. Nobody
+   few real people and their `law` marks. Say first that new people count toward the month's people search. Nobody
    whose `law.email` is `consent_required` goes into a campaign; if many carry it, change the
    `countries` of that slice.
-6. For the moment-based angle, find the matching type with `list_signal_types` and check a watch with
-   `create_signal_watch` (`type`, `filters`, `quote_only: true`). Create it only on a yes.
+6. For the moment-based angle, the slice is a list of companies, not a filter: Bibu does not track these
+   events. Find the companies with your own web access, each with its date and link, then count their
+   people with `company_domains` and the role filters. The bibu-trigger-finder skill covers this in depth.
 
 ## 5. Sample emails
 
@@ -112,8 +114,8 @@ These samples show the angle. In the campaign, each person gets their own versio
 2. The three angles, each with the parts above, its filters as a code block, its `count_people` total,
    and its sample first email with the follow-up plan.
 3. Your pick for the first launch, with the reason, and whether the mailboxes allow all three at
-   once. If the moment-based angle can rest on a live signal watch, say what that adds: each email
-   can then name a dated fact.
+   once. If you found companies for the moment-based angle, say what that adds: each email can
+   then name a dated fact.
 4. How to judge them: one campaign per angle, same mailboxes and hours, then compare replies that reach
    `interested`, `meeting` or better with `list_conversations` and `deal_stages`. Do not call a winner
    before each angle has about 10 replies; say it is too early until then.

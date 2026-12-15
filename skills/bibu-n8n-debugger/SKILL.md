@@ -40,7 +40,7 @@ Every Bibu error body is `{ "error": { "code", "key", "message", "next_step", "f
 |---|---|---|
 | 401 `api.err.unauthorized` | Header value lacks `Bearer `, has quotes or a line break, or the key was revoked | Header Auth credential: name `Authorization`, value `Bearer bibu_...`; make a new key if revoked |
 | 403 `api.err.readOnly` | A read key on a route that writes, uses the plan or sends | A key with full access for this workflow |
-| 400 `api.err.idempotencyRequired` | No `Idempotency-Key` header on a route that uses the plan, charges or sends | Add the header, derived from the content |
+| 400 `api.err.idempotencyRequired` | No `Idempotency-Key` header on a route that uses the plan or sends | Add the header, derived from the content |
 | 400 `api.err.idempotencyKey` | Key shorter than 8 or longer than 200 characters | Fix the expression |
 | 422 `api.err.idempotencyMismatch` | The same key sent with another body: built from `$execution.id` for every batch, or kept after editing the body | One key per distinct body, for example a hash of it |
 | 409 `api.err.idempotencyInProgress` | n8n's retry fired while the first call still ran | Wait a few seconds, retry with the same key |
@@ -49,7 +49,7 @@ Every Bibu error body is `{ "error": { "code", "key", "message", "next_step", "f
 | 400 `api.err.badJson` / `api.err.bodyObject` | JSON body built by joining strings; quotes or line breaks in reply text break it; or the body is an array | Body as `={{ JSON.stringify({ ... }) }}`, an object at the top |
 | 404 `api.err.noRoute`, 410 `api.err.gone` | Wrong path, missing `/api/v2`, or an old `/api/v1` URL | Base `https://meetbibu.com/api/v2` plus the route |
 | 404 `campaign.err.notFound`, `conversation.err.notFound`, `webhook.err.notFound` | Wrong id, an id from another account, or the expression resolved to empty | Print the id before the call; check it with the matching read |
-| 402 `plan.err.*` (`none`, `pastDue`, `noContacts`, `contactsNotYet`, `contactsUsed`, `fairUse`, `signalsUsed`) | The plan does not allow it now | Read `get_plan`; it is the person's decision. Never retry in a loop |
+| 402 `plan.err.*` (`none`, `pastDue`, `noContacts`, `contactsNotYet`, `contactsUsed`, `noPeople`, `peopleUsed`) | The plan does not allow it now | Read `get_plan`; it is the person's decision. Never retry in a loop |
 | 429 `api.err.rateLimited` | More than 120 requests a minute on this key | Wait the seconds in `Retry-After` (n8n's own retry ignores that header); fetch 100 per page instead of one call per item |
 | 500 `api.err.server` | Bibu side | Retry after a minute with the same `Idempotency-Key` |
 | 400 `api.err.cursor` | A cursor reused with other filters, or edited | Start the listing again without cursor |

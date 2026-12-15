@@ -1,6 +1,6 @@
 ---
 name: bibu-linkedin-sequence
-description: "Writes two LinkedIn direct messages for a prospect who just accepted the person's connection request, built from what Bibu holds on that prospect (job title, company, why they matched, hot signal) and from the Bibu email sequence they are in, so the two channels tell one story and never land on the same day. Bibu is email only: the person sends the messages on LinkedIn by hand; Bibu's side is the email timing, adjusted only on the person's yes. Use when the person says \"they accepted my invite, what do I send\", \"write LinkedIn messages for this lead\", \"LinkedIn DMs that match my cold emails\", \"il a accepté mon invitation, je lui écris quoi\", \"écris mes messages LinkedIn pour ce prospect Bibu\", \"une séquence LinkedIn en plus des emails\"."
+description: "Writes two LinkedIn direct messages for a prospect who just accepted the person's connection request, built from what Bibu holds on that prospect (job title, company, why they matched) and from the Bibu email sequence they are in, so the two channels tell one story and never land on the same day. Bibu is email only: the person sends the messages on LinkedIn by hand; Bibu's side is the email timing, adjusted only on the person's yes. Use when the person says \"they accepted my invite, what do I send\", \"write LinkedIn messages for this lead\", \"LinkedIn DMs that match my cold emails\", \"il a accepté mon invitation, je lui écris quoi\", \"écris mes messages LinkedIn pour ce prospect Bibu\", \"une séquence LinkedIn en plus des emails\"."
 ---
 
 # LinkedIn messages that fit the Bibu email sequence
@@ -23,11 +23,11 @@ pastes the messages into LinkedIn themselves.
 
 - `get_account`.
 - `find_people` with `items: [{"linkedin_url": "<link>"}]` (or `first_name`, `last_name`, `company_domain`) and
-  `detail: "full"`. Someone already in the account counts nothing; a new person counts one of the fair use.
+  `detail: "full"`. Someone already in the account counts nothing; a new person counts one of the month's people search.
 - Keep: `job_title`, `seniority`, `department`, `company` (name, industry, size, country), `why` (the filters they
   met), `law`, and `location.time_zone`.
-- If the account runs signal watches: `list_signals` with `limit: 100` (and `types` that fit the offer), and look
-  for this person or their company. Signals stay 30 days in that list; always quote the date.
+- A recent event at their company, if the person knows one or you can read the company's public news: keep its date
+  and link, and always quote the date.
 
 ## Step 2: Read the email side
 
@@ -64,7 +64,7 @@ running campaign, flag it to the person.
 Message 1, a day or two after the acceptance, on a day with no email:
 
 - Goal: a reply, nothing else. Leave out the offer, the company name, any link and any meeting request.
-- Built on one true thing about them: their role at this company, the reason they matched, a dated signal, or what
+- Built on one true thing about them: their role at this company, the reason they matched, a dated event, or what
   the person saw on LinkedIn. Lead with that thing itself.
 - Three short sentences at most, under 60 words, ending with one question they can answer in a line.
 - Skip the usual openers about the new connection or about their profile: go straight to the remark.
@@ -85,15 +85,15 @@ Match the topic to the seniority Bibu gives:
 - `manager`, `senior`: a task that eats their time, named precisely.
 - `entry`, `intern`: rarely the buyer. Ask the person whether to write at all, or ask who owns the topic.
 
-Write in the prospect's language. Tag every personal detail with its source: Bibu data, a signal of a given date,
-or the person's own LinkedIn note. A guess is phrased as a question, never as a fact.
+Write in the prospect's language. Tag every personal detail with its source: Bibu data, a dated event with its
+link, or the person's own LinkedIn note. A guess is phrased as a question, never as a fact.
 
 ## What you hand back
 
 ```
 Prospect: <First Last>, <job title> at <company> (<industry>, <size>, <country>)
 In Bibu: <campaign name, status> | <n> emails sent, next on <date>   (or "no campaign")
-Details used: <fact> (source: why / signal of <date> / your LinkedIn note)
+Details used: <fact> (source: why / event of <date> / your LinkedIn note)
 
 Message 1 - send on <date> (no email that day)
 <text>

@@ -1,13 +1,13 @@
 ---
 name: bibu-cold-call-script
-description: Turns the people a person found or emailed with Bibu into a ready-to-use HTML call sheet - one self-contained file with a branching call tree (what to say, the likely answers, where each leads), each lead's context from Bibu (role, company, emails already sent, their reply, a recent signal) and outcome buttons that export a CSV to feed back into Bibu. Calls happen outside Bibu, which has no phone numbers and places no calls. Use it when someone says "write a cold call script for the people who didn't reply", "call tree for my Bibu leads", "prepare my calls for tomorrow", "script d'appel pour les prospects de ma campagne", "arbre d'appel à froid en HTML", "prépare mes appels de relance après les emails".
+description: Turns the people a person found or emailed with Bibu into a ready-to-use HTML call sheet - one self-contained file with a branching call tree (what to say, the likely answers, where each leads), each lead's context from Bibu (role, company, emails already sent, their reply) and outcome buttons that export a CSV to feed back into Bibu. Calls happen outside Bibu, which can find mobile numbers (find_phones) but places no calls. Use it when someone says "write a cold call script for the people who didn't reply", "call tree for my Bibu leads", "prepare my calls for tomorrow", "script d'appel pour les prospects de ma campagne", "arbre d'appel à froid en HTML", "prépare mes appels de relance après les emails".
 ---
 
 # Cold call tree from Bibu data
 
 Phone calls are a good second channel for people already emailed: the call can reference something true and recent.
-This skill builds a single HTML file the caller opens in a browser, offline. Bibu supplies the context; the person
-supplies the phone numbers and makes the calls.
+This skill builds a single HTML file the caller opens in a browser, offline. Bibu supplies the context, and the
+mobile numbers when the plan has phone numbers; the person makes the calls.
 
 ## What to ask first (one message, only what is missing)
 
@@ -15,7 +15,8 @@ supplies the phone numbers and makes the calls.
 2. Proof they may say out loud: named customers, real results. None is fine; then no proof lines.
 3. Who to call: a campaign's people who finished the sequence without replying, people who replied and went
    quiet, a hand-picked list, or people found but not emailed yet.
-4. Where phone numbers come from: their CRM or their own records. Bibu has none.
+4. Where phone numbers come from: their CRM, their own records, or `find_phones` when their plan has phone numbers
+   (`get_plan`: `month.phones.left`). Each number found counts one: show `quote_only: true` first and wait for a yes.
 5. The caller's name, language, and two real meeting slots to offer.
 6. Calling rules where the leads are (opt-out registers, allowed hours): the person checks them. Bibu's law mark
    covers email only.
@@ -32,8 +33,8 @@ supplies the phone numbers and makes the calls.
 4. What they received: `list_campaign_people` with `campaign_id`, `person_ids`, `detail: "full"`, `limit: 100`
    gives emails sent and to send and the next send time. If they replied, `list_conversations` with `person_id`
    and `limit: 5`, then `get_conversation` with `conversation_id` for the thread.
-5. With the hot signals option: `list_signals` with `limit: 100`; keep signals about the lead's company. A signal
-   is a reason to call only when it is about them, and you say only what it says.
+5. A recent event at the lead's company, if the person knows one or you can read the company's public news, with its
+   date. It is a reason to call only when it is about them, and you say only what the source says.
 
 ### Timing with the email sequence
 
@@ -47,8 +48,8 @@ One tree per persona, with lead-specific lines filled from the data. Every line 
 
 Nodes to cover:
 - **Open**: first name, the caller's name and company, and a true reason for calling now, taken from the data:
-  "I wrote to you on the 24th about onboarding new reps", or what a signal says ("your company opened a Lyon
-  office last week"). Mention an email only if the data shows it was sent. Bibu tracks no opens: never say or
+  "I wrote to you on the 24th about onboarding new reps", or what their company announced ("your company opened a
+  Lyon office last week"). Mention an email only if the data shows it was sent. Bibu tracks no opens: never say or
   imply they read it.
 - **Ask for a minute**: an honest request, with an easy way out.
 - **One question** about their situation, chosen from their role, then two or three branches on what they say.
@@ -120,7 +121,7 @@ showLeads();
 ```
 
 `context` holds what the caller needs at a glance: the emails sent with their dates and subjects, a one-line summary
-of any reply, the signal if any. The tree must have a `start` node, and every `next` must point to an existing node:
+of any reply, the recent event if any. The tree must have a `start` node, and every `next` must point to an existing node:
 check this before saving the file. Order `LEADS` by local time, so the caller dials people during their working day.
 
 ## After the calls: back into Bibu

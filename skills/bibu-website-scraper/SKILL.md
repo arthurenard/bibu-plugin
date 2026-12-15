@@ -84,24 +84,25 @@ Save the file, give the person its path, and keep going only if they want the co
 
 ## Step 5: check the addresses in Bibu
 
-1. `get_plan` (already read if Bibu was planned from the start): `month.people.left` is the fair use that checks
-   draw on. `past_due` stops it until the person pays on `plan_url`.
+1. `get_plan` (already read if Bibu was planned from the start): `month.contacts.left` (the verified contacts
+   option) is what checks draw on, as finding addresses does. `past_due` stops it until the person pays on `plan_url`.
 2. `check_emails` with `addresses` (up to 100 a call) and `quote_only: true`: show the person what the check takes
-   of the month. Checking the same address again within 90 days counts nothing.
+   of the month. An address checked or found again within 90 days counts nothing.
 3. On their yes, run it in batches with an `idempotency_key` each, and write each result's `status`
-   (`deliverable`, `risky`, `undeliverable` or `unknown`) into the email_status column.
-4. Only `deliverable` addresses go to a campaign. Remove `undeliverable` ones. Tell the person that `risky` and
-   `unknown` can bounce, and bounces hurt the sending addresses.
+   (`deliverable`, `risky` or `undeliverable`) into the email_status column.
+4. Only `deliverable` addresses go to a campaign. Remove `undeliverable` ones. Tell the person that `risky` ones can
+   bounce, and bounces hurt the sending addresses. A row with no address but a name and a company domain:
+   `find_emails` (`{ "first_name", "last_name", "company_domain" }`, the same quote and yes) gives a checked one.
 
 Rows with a name and a company domain but no address: Bibu can look for one with `find_emails` (`items` with
-`first_name`, `last_name`, `company_domain`). It needs the verified contacts option and takes one unit per address
+`first_name`, `last_name`, `company_domain`). It needs the email finder and takes one unit per address
 found, so quote it first (`quote_only: true`) and run it only on the person's yes.
 
 ## Step 6: check who may be emailed
 
 A scraped contact has no law mark until Bibu knows them. To get it, look the people up with `find_people`
 (`items`, each `{ "email": ... }`, `detail: "concise"`; `quote_only: true` first, as each person found counts one of
-the fair use). Each found person carries `law.email` and `law.duties`. A shared inbox does not lead to a person,
+the month's people search). Each found person carries `law.email` and `law.duties`. A shared inbox does not lead to a person,
 so it gets no mark.
 
 - `consent_required`: no cold email. Take them out of the campaign rows.
@@ -134,10 +135,10 @@ with the emails written for them.
 - The CSV path, then how the collection went: which pages were read and which were left alone (with the reason:
   robots.txt, terms, login, an error), how many contacts made the file after merging, and which fields the page
   rarely gave.
-- The state of the addresses: how many `deliverable`, `risky`, `undeliverable`, `unknown`, and rows with none.
+- The state of the addresses: how many `deliverable`, `risky`, `undeliverable`, and rows with none.
 - Law marks found, and who was taken out for it.
 - If imported: campaign id, people added, people refused with reasons.
-- What the work took of the month (fair use, verified contacts) and what is left.
+- What the work took of the month (people search, verified contacts) and what is left.
 
 ## Guardrails
 

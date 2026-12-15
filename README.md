@@ -4,18 +4,18 @@ Bibu is the e-mail outreach infrastructure for AI agents. Bibu finds people and 
 
 This repository gives your agent two things:
 
-- **Bibu's MCP server** at `https://meetbibu.com/mcp`: one tool for each job (people, emails, sending addresses, campaigns, replies, signals, the plan). Nothing runs on your computer.
+- **Bibu's MCP server** at `https://meetbibu.com/mcp`: one tool for each job (people, emails, sending addresses, campaigns, replies, the plan). Nothing runs on your computer.
 - **38 outbound skills**: targeting, writing, replies, analysis. Each skill gives your agent the steps for one job, done with Bibu's tools.
 
 You need a Bibu account: [meetbibu.com](https://meetbibu.com). Prices: [meetbibu.com/pricing](https://meetbibu.com/pricing).
 
 ## Privacy: data sources, legal basis, how people are told, opt-out
 
-Bibu returns named people's business contact details: name, job title, company, country, work email, LinkedIn profile when known, and mobile phone number when the client asks for it (`find_phones`). Its signal watches (`create_signal_watch`) watch public sources for recent events about companies and people. Bibu keeps the emails exchanged with each person. Here is where that data comes from, the legal basis, how people are told and how they opt out.
+Bibu returns named people's business contact details: name, job title, company, country, work email, LinkedIn profile when known, and mobile phone number when the client asks for it (`find_phones`). Bibu keeps the emails exchanged with each person. Here is where that data comes from, the legal basis, how people are told and how they opt out.
 
-- **Data sources:** professional databases kept by specialised providers (people, work emails, mobile numbers); public company registers (France, UK, US) and US public filings; French public directories; and the lists a client brings itself. Signals come only from public sources: news, company announcements, job ads, public tenders, company registers and public LinkedIn activity (a post, a reaction, a new job). Anyone can ask Bibu where their data came from.
-- **Legal basis:** for each email, the one its sender relies on: in France, usually its legitimate interest in presenting an offer to professionals, about their job. Bibu keeps what its sources return on its own legitimate interest, so as not to repeat the same searches, for 3 years; it never sells it. Signals are deleted 30 days after they are found.
-- **How people are told:** Bibu's [privacy policy](https://meetbibu.com/privacy) describes all of this, signals included. Bibu writes to no prospect itself: each email is written by a client's agent, and the client must tell the person what the law asks. For each person, Bibu marks what their country's law requires each email to carry (`law.duties`: the sender's postal address, "<ADV>" in the subject, a line saying why they receive it and how to stop). Bibu adds nothing to an email by itself. Its terms make each client responsible for what each email must carry, and Bibu's writing skills follow these marks.
+- **Data sources:** professional databases kept by specialised providers (people, work emails, mobile numbers); public company registers (France, UK, US) and US public filings; French public directories; and the lists a client brings itself. Anyone can ask Bibu where their data came from.
+- **Legal basis:** for each email, the one its sender relies on: in France, usually its legitimate interest in presenting an offer to professionals, about their job. Bibu keeps what its sources return on its own legitimate interest, so as not to repeat the same searches, for 3 years; it never sells it.
+- **How people are told:** Bibu's [privacy policy](https://meetbibu.com/privacy) describes all of this. Bibu writes to no prospect itself: each email is written by a client's agent, and the client must tell the person what the law asks. For each person, Bibu marks what their country's law requires each email to carry (`law.duties`: the sender's postal address, "<ADV>" in the subject, a line saying why they receive it and how to stop). Bibu adds nothing to an email by itself. Its terms make each client responsible for what each email must carry, and Bibu's writing skills follow these marks.
 - **How people opt out:** a reply from the person stops their sequence. The unsubscribe link (`{{unsubscribe_url}}`, with the one-click unsubscribe header that mail apps show as a button), in each email that includes it, stops all that sender's campaign emails. Bibu's writing skills add the line saying how to stop, with this link, wherever the person's country's law asks for it. An address that unsubscribed, bounced or complained goes on the sender's blocklist, and the sender's campaigns never write to it again. Bibu tracks neither opens nor clicks.
 - **How people are removed:** anyone can write to arthur@meetbibu.com to see, correct or delete their data, or to object. Bibu answers within a month, stops that sender's emails to the address and passes the request on to the sender.
 
@@ -84,17 +84,17 @@ The first tool call opens Bibu's sign-in page in your browser. There you choose 
 - **Target the right people** (`bibu-persona-definer`): Who to contact in your target companies, as Bibu filters counted before any spend.
 - **Shape your offer** (`bibu-offer-definer`): Your product rewritten as a short, credible offer, ready for your email sequences.
 - **Pin down a company’s problems** (`bibu-pain-identifier`): A prospect’s likely problems, backed by evidence, with the first line of your email.
-- **Spot buying signals** (`bibu-trigger-finder`): The events that make a prospect ready to buy, caught as they happen, with the right opening line.
+- **Find the right moment** (`bibu-trigger-finder`): The events that make a prospect ready to buy, found by your agent on the public web, with the right opening line.
 - **Opening line from LinkedIn** (`bibu-linkedin-outbound-angle`): The strongest angle from a prospect’s LinkedIn profile, as a first email and follow-ups.
 
 ### Building
 
 - **Find the right people** (`bibu-people-finder`): A shortlist of people who match your target, each one kept for a clear reason.
-- **Find target companies** (`bibu-company-finder`): The companies worth targeting, with their fresh buying signals, then the right people to reach inside them.
+- **Find target companies** (`bibu-company-finder`): The companies worth targeting, a recent reason to write when there is one, then the right people to reach inside them.
 - **Build a prospect list** (`bibu-list-builder`): Prospects picked one by one, each with a verified email and a reason to write, as a CSV or in a campaign.
 - **Design the campaign** (`bibu-outbound-campaign-architect`): Segments, sequence, volume, sending addresses and start date worked out, then the campaign created in Bibu.
-- **Extract the contacts of a website** (`bibu-website-scraper`): From a directory or exhibitor list, a clean file with checked addresses, imported free into Bibu.
-- **Build an n8n workflow** (`bibu-n8n-workflow-builder`): An n8n workflow ready to import, that sends Bibu replies, deals and signals into your tools.
+- **Extract the contacts of a website** (`bibu-website-scraper`): From a directory or exhibitor list, a clean file, imported free into Bibu.
+- **Build an n8n workflow** (`bibu-n8n-workflow-builder`): An n8n workflow ready to import, that sends Bibu replies and deals into your tools.
 - **Results deck** (`bibu-slide-deck-builder`): An editable PowerPoint deck of your campaigns, with the real figures of your Bibu account.
 - **Briefs for your agent** (`bibu-prompt-engineering`): Clear briefs to target, sort, write and reply, tested on your real Bibu data.
 

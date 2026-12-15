@@ -102,13 +102,13 @@ any. Each change raises a `deal.updated` event, which the person's own tools can
 ## Special cases
 
 Out of office. The `auto_reply.received` event names the person and the campaign, and carries the return date
-(`back_on`) when the message gave one. The sequence goes on. Call `list_campaign_people` with `campaign_id`,
-`person_ids: [person_id]`, `limit: 1` and `detail: "full"` to see the next email and its `send_at`. If it lands
-before their return, call `update_people_emails` with `campaign_id` and `people: [{person_id, emails}]`, where
-`emails` is every email still to send, in order, the first one with a larger `wait_days` (counted from the
-previous email, 60 at most) so it lands a day or two after they are back. Leaving an email out of the list deletes
-it. If `next_send_at` already falls after their return, change nothing. If the message names a stand-in, treat it
-as a referral and ask the person.
+(`back_on`) when the message gave one. With a date (60 days ahead at most), Bibu holds their next emails until the
+day after it, by itself: change nothing. Without a date, the sequence goes on as planned. If the person still wants
+the next email later, call `list_campaign_people` with `campaign_id`, `person_ids: [person_id]`, `limit: 1` and
+`detail: "full"` to see it and its `send_at`, then `update_people_emails` with `campaign_id` and
+`people: [{person_id, emails}]`, where `emails` is every email still to send, in order, the first one with a larger
+`wait_days` (counted from the previous email, 60 at most). Leaving an email out of the list deletes it. If the
+message names a stand-in, treat it as a referral and ask the person.
 
 Referral. `find_people` with `items: [{first_name, last_name, company_domain}]` (or `linkedin_url`) and
 `detail: "full"`. Read `law.email`: with `consent_required`, no cold email; tell the person. Then `find_emails`

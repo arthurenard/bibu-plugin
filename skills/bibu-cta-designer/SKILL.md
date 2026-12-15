@@ -47,7 +47,7 @@ Choosing:
   question two emails running.
 - When `why` shows only a broad title match and you doubt they own the topic, use rung 3.
 - The last email of a sequence makes saying no easy, so silence turns into an answer either way.
-- When their company had a hot signal, the question refers to that event and says when it happened.
+- When something recent happened at their company, the question refers to that event and says when it happened.
 
 By persona, using Bibu's values:
 
@@ -66,7 +66,7 @@ For each persona and step, write two or three candidates. Each one:
 - Is one sentence, under 20 words, with a single question mark.
 - Names their situation; the product, if it appears at all, stays out of the question.
 - Gets its answer from memory: nothing to open, look up or download first.
-- Would sound odd sent to another persona: it carries their role, their company context or their signal.
+- Would sound odd sent to another persona: it carries their role, their company context or that event.
 
 Keep one per persona and step; list the others as alternates. Then reread the sentence before the ask: if the
 body does not lead to it, rewrite the last one or two sentences of the body too, not just the question. Keep the

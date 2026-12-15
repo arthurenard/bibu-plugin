@@ -61,11 +61,11 @@ Ask once, for the gaps only, in one message.
   `idempotency_key`. A long call answers a `job_id`: read the rest with `get_email_job`. People with no address
   found cost nothing and stay out of the campaign.
 - The person's own list needs no lookup: those people go in as their own contacts at step 5.
-- With the hot signals option on, `list_signals` with `limit: 100` may hold a dated event about the company. Use it
-  only when it clearly concerns that company and is recent.
+- If you can read the web, look for a dated event about the company in its news and the press, or ask the person.
+  Use it only when it clearly concerns that company and is recent.
 
 Keep, for each person: first name, `job_title`, company name, industry, size, country, `why` (the filters they
-met), the signal if any, and `law`.
+met), the event if any, and `law`.
 
 ### 3. Sort by law mark before writing
 - `law.email` is `consent_required`: do not write to them. List them for the person.
@@ -85,7 +85,7 @@ shortener. The body may use `{{first_name}}`, `{{last_name}}`, `{{company_name}}
 
 Email 1, sent first (70 to 110 words, with a subject)
 - Subject: two to four plain words from their world. No product name, no "Re:", no bait.
-- The trigger, first sentence: the fact about them or their company that made you write (a recent signal, a market
+- The trigger, first sentence: the fact about them or their company that made you write (a recent event, a market
   they entered, a detail from `why`). No compliment, no "I noticed".
 - The stake, one or two sentences: what that fact puts at risk or within reach for the number they carry, in their
   vocabulary. Your offer may appear as one clause naming the result, never as a list of features.

@@ -59,11 +59,11 @@ Ask once, for the gaps only, in one message.
   case it may take and what the month has left; run it after a yes, with an `idempotency_key`. Read a pending
   `job_id` with `get_email_job`. Nobody found costs nothing; leave them out.
 - The person's own contacts go in directly at step 5, as address plus names.
-- Hot signals option on: `list_signals` with `limit: 100` may show a hiring push or a new tool at the company. A job
-  ad for the manager's own team is a strong, honest reason to write; use only what the signal actually says.
+- If you can read the web, the company's careers page may show a hiring push or a new tool. A job ad for the
+  manager's own team is a strong, honest reason to write; use only what the ad actually says.
 
-Keep, per person: first name, `job_title`, `department`, company name, size, industry, country, `why`, the signal if
-any, and `law`.
+Keep, per person: first name, `job_title`, `department`, company name, size, industry, country, `why`, the job ad or
+news if any, and `law`.
 
 ### 3. Sort by law mark before writing
 - `law.email` `consent_required`: no cold email. List them for the person.

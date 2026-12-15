@@ -1,6 +1,6 @@
 ---
 name: bibu-competitor-finder
-description: "Maps everything a buyer could choose instead of the person's offer (a look-alike product, paid help, building or hiring, a feature of a suite they own, or waiting), writes an honest card for each main rival, and turns it into outreach angles and answers to objections. With Bibu it finds lesser-known rivals by company search, reads the account's own replies for the names prospects already use, puts rivals on the exclusion list, and plans how to reach rivals' customers within the law: public customer pages, tool adoption and tool drop signals, job ads naming the rival. Use when the person says \"who are my competitors\", \"how do I position against [X]\", \"prospects keep saying they use [X]\", \"target [X]'s customers\", or in French \"qui sont mes concurrents\", \"comment me démarquer de…\", \"ils me répondent qu'ils ont déjà [X]\", \"cibler les clients de [concurrent]\"."
+description: "Maps everything a buyer could choose instead of the person's offer (a look-alike product, paid help, building or hiring, a feature of a suite they own, or waiting), writes an honest card for each main rival, and turns it into outreach angles and answers to objections. With Bibu it finds lesser-known rivals by company search, reads the account's own replies for the names prospects already use, puts rivals on the exclusion list, and plans how to reach rivals' customers within the law: public customer pages, public reviews, job ads naming the rival. Use when the person says \"who are my competitors\", \"how do I position against [X]\", \"prospects keep saying they use [X]\", \"target [X]'s customers\", or in French \"qui sont mes concurrents\", \"comment me démarquer de…\", \"ils me répondent qu'ils ont déjà [X]\", \"cibler les clients de [concurrent]\"."
 ---
 
 # Competitor finder
@@ -9,8 +9,8 @@ Prospects compare. If the email does not say why this offer and not the one they
 gap with "we have something for that". This skill finds who the person is really compared with, describes each rival
 fairly, and gives the angles, the targeting and the answers to objections that follow from it.
 
-You do the research and the thinking. Bibu supplies company search, the account's replies, the exclusion list and
-hot signals. Bibu has no AI model and never judges a company or a reply.
+You do the research and the thinking. Bibu supplies company search, the account's replies and the exclusion list.
+Bibu has no AI model and never judges a company or a reply.
 
 ## What you need from the person
 
@@ -21,7 +21,7 @@ hot signals. Bibu has no AI model and never judges a company or a reply.
 
 ## Step 1. Start from what prospects already said (free)
 
-1. `get_plan`: fair use of people left, and whether the hot signals option is on.
+1. `get_plan`: people search left.
 2. If campaigns have run: `list_conversations` with `deal_stages: ["new", "not_interested", "lost", "interested"]`
    and `limit: 100` (`new` holds threads nobody staged yet), then `get_conversation` on the threads that name
    another product, an agency or an in-house way of working. Count how often each name appears. These are the
@@ -44,7 +44,7 @@ Rank the alternatives by how often they appear in the account's threads (step 1)
 Find names with your own web research: comparison and alternatives pages, review sites, the rivals' own "vs" pages,
 job ads that list tools. In Bibu, `search_companies` with `limit: 100` and `filters` of `keywords` that describe
 the category, `industries` and `countries` surfaces local or small rivals the web hides; show the person that each
-company new to the account counts one of the fair use (or quote it with `quote_only: true`). `find_companies`
+company new to the account counts one of the month's people search (or quote it with `quote_only: true`). `find_companies`
 with `items` of `{ "domain": "…" }` resolves the names you already have.
 
 ## Step 3. A card for each main rival
@@ -67,7 +67,7 @@ Separate what you saw (with a link) from what you infer.
 One angle per alternative the target is likely on:
 
 - **A look-alike**: open on one recurring complaint about that product that the person solves, asked as a question,
-  never an attack. Write when something changed (a new leader, a drop signal), not at random.
+  never an attack. Write when something changed (a new leader, a move away from that product), not at random.
 - **Paid help**: compare the monthly bill and the waiting time with the offer's, in the buyer's terms.
 - **Build or hire**: the upkeep, or the months before a new hire is up to speed.
 - **A suite feature**: the one task the feature does poorly and the offer does well.
@@ -80,22 +80,21 @@ domain, a sender name or a subject that could mislead.
 
 ## Step 5. Reaching a rival's customers, where legal and sensible
 
-Legal sources only: public customer pages and case studies, public reviews that name the reviewer's company, job ads
-that name the rival's product, and Bibu's hot signals. Never use a confidential list, a former employer's data or
-anything obtained against terms of use.
+Legal sources only: public customer pages and case studies, public reviews that name the reviewer's company, and job
+ads that name the rival's product. Never use a confidential list, a former employer's data or anything obtained
+against terms of use.
 
-1. `list_signal_types`, then `create_signal_watch` with `quote_only: true` for the watches that fit:
-   - `tool_dropped` with `filters: { "tool": "<rival product>" }`: a company leaving the rival, the best moment;
-   - `tool_adopted` with the rival's tool: a company that just chose it (usually a bad moment; note it for later);
-   - `job_ad` with `keywords` naming the rival's product: a team that uses it and is hiring;
-   - `competitor_post_reaction` with `links` to the rival's company page: people reacting to its posts.
-   Show what one signal takes and what the month has left; start a watch only after a yes.
-2. Resolve the companies taken from public pages: `find_companies` with their domains.
+1. With your own web access, look for companies in these sources, and keep each one's date and link:
+   - a company that says it is leaving the rival, or complains about it in public: the best moment;
+   - a company that just chose the rival (usually a bad moment; note it for later);
+   - a job ad that names the rival's product: a team that uses it and is hiring.
+2. Resolve the companies you found: `find_companies` with their domains.
 3. `count_people` with `company_domains` and the target roles (free), then `search_people` with `limit: 100` and
    `detail: "concise"` after telling the person what it counts. Judge fit yourself; read `law.email` and keep away
    from `consent_required`.
 4. Be sensible: a company that just signed with the rival will not move this quarter. Write when something changed
-   (a drop signal, a new leader, a complaint in a public review), and lead with the problem, not "I saw you use X".
+   (a move away from the rival, a new leader, a complaint in a public review), and lead with the problem, not "I saw
+   you use X".
 
 ## Step 6. Protect the person
 
@@ -114,7 +113,7 @@ Card per main rival (3 to 5): as in step 3
 Angles: one per alternative, each with an opening question
 Answers to objections: for each objection found in the account's threads (or, with no history, the two you
 expect most), two or three plain sentences the person can adapt
-Rivals' customers: sources, watches quoted (type, filters, cost per signal), companies resolved, people counted
+Rivals' customers: sources (with dates and links), companies resolved, people counted
 Exclusion list: domains proposed
 Calls that need a yes, each with its count or quote
 ```
