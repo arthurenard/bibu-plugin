@@ -28,6 +28,13 @@ claude plugin marketplace add arthurenard/bibu-plugin
 claude plugin install bibu@bibu
 ```
 
+**Codex**, in a terminal
+
+```bash
+codex plugin marketplace add arthurenard/bibu-plugin
+codex plugin add bibu@bibu
+```
+
 **Gemini CLI**
 
 ```bash
