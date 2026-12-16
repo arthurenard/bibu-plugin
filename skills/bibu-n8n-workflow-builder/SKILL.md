@@ -37,10 +37,10 @@ the person imports with Workflows, then Import from file or paste.
   `POST /campaigns/{id}/people`. Arrays in a query repeat the name: `types=reply.received&types=deal.updated`.
 - Event JSON, the same in `list_events` and in each webhook POST: `id` (`evt_...`), `type`, `created_at`, `data`.
   `reply.received` data: `conversation_id`, `campaign_id`, `person_id`, `mailbox_id`, `message_id`, `from`,
-  `subject` (the reply text is read with `GET /conversations/{id}`). `deal.updated` data: `conversation_id`,
-  `person_id`, `campaign_id`, `stage`, `previous_stage`, `note`. Other types: `auto_reply.received` (`back_on`),
-  `bounce.received`, `unsubscribe.received`, `email.sent`, `follow_up.due`, `person.finished`, `campaign.paused`,
-  `mailbox.problem`, `email_job.done`, `plan.past_due`.
+  `subject`, `matched_by` (the reply text is read with `GET /conversations/{id}`). `deal.updated` data: `conversation_id`,
+  `person_id`, `campaign_id`, `stage`, `previous_stage`, `note`. Other types: `auto_reply.received` (`back_on`,
+  `held_until`), `bounce.received`, `unsubscribe.received`, `email.sent`, `follow_up.due`, `person.finished`,
+  `person.stopped` (`reason`), `campaign.paused`, `mailbox.problem`, `email_job.done`, `plan.past_due`.
 - Webhook deliveries carry `Bibu-Signature: t=<unix>,v1=<hex>` (HMAC-SHA256 of `<t>.<raw body>` with the secret)
   and `Bibu-Event-Id`. A 2xx answer counts as received; anything else is retried after 1 min, 5 min, 30 min, 2 h,
   6 h and 24 h. n8n lowercases header names.

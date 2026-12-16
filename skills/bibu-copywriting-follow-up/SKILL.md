@@ -55,8 +55,8 @@ they will correct it if needed. Ask, in one message, only for what none of these
 - If you can read the web, look at the company's news and careers pages for a dated event since the first email's
   `sent_at`. A real, recent event is the best follow-up reason there is.
 - Out-of-office answers: `list_events` with `types: ["auto_reply.received"]`, `limit: 100`, `since` the first send.
-  When the reply gives a return date (`back_on`, 60 days ahead at most), Bibu holds the next email until the day
-  after it, by itself: no need to change `wait_days`. Without a date, the sequence goes on as planned.
+  Bibu holds the next email by itself: until the day after the return date (`back_on`, 60 days ahead at most), or at
+  least 7 days when the reply gives none (`held_until`). No need to change `wait_days`.
 
 ### 4. Write the follow-ups
 Each follow-up adds exactly one new thing. Pick a different one for each position, never one already used:

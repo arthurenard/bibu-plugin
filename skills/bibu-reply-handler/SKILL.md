@@ -25,7 +25,8 @@ Use one of two entry points:
 - Unstaged threads: `list_conversations` with `deal_stages: ["new"]` and `limit: 25`, paging with `cursor`. Every
   thread with a reply that nobody has staged yet, newest first.
 - Since the last pass: `list_events` with `types: ["reply.received", "auto_reply.received",
-  "unsubscribe.received", "bounce.received"]`, `limit: 100`, and `since` the first time, then the saved `cursor`.
+  "unsubscribe.received", "bounce.received", "person.stopped"]`, `limit: 100`, and `since` the first time, then the
+  saved `cursor`.
   Keep the last `next_cursor` for the next pass.
 
 Out-of-office answers and bounces alone do not open a conversation: they only appear in `list_events`.
@@ -103,13 +104,21 @@ any. Each change raises a `deal.updated` event, which the person's own tools can
 ## Special cases
 
 Out of office. The `auto_reply.received` event names the person and the campaign, and carries the return date
-(`back_on`) when the message gave one. With a date (60 days ahead at most), Bibu holds their next emails until the
-day after it, by itself: change nothing. Without a date, the sequence goes on as planned. If the person still wants
-the next email later, call `list_campaign_people` with `campaign_id`, `person_ids: [person_id]`, `limit: 1` and
+(`back_on`) when the message gave one. Bibu holds their next email by itself: until the day after that date (60 days
+ahead at most), or at least 7 days without one. `held_until` says until when: change nothing. If the person still
+wants the next email later, call `list_campaign_people` with `campaign_id`, `person_ids: [person_id]`, `limit: 1` and
 `detail: "full"` to see it and its `send_at`, then `update_people_emails` with `campaign_id` and
 `people: [{person_id, emails}]`, where `emails` is every email still to send, in order, the first one with a larger
 `wait_days` (counted from the previous email, 60 at most). Leaving an email out of the list deletes it. If the
 message names a stand-in, treat it as a referral and ask the person.
+
+A colleague in a new email. `reply.received` with `matched_by: "company"`: someone at their company wrote to the same
+mailbox outside the thread. In doubt, Bibu stopped everyone written to there in that campaign (a `person.stopped` event
+for each colleague). Read it first: if it answers the email, handle it as a reply; if it has nothing to do with it,
+say so to the person, and ask whether to write to them again in another campaign.
+
+Stopped without a reply. `person.stopped` says why (`reason`): `company_replied`, `mailbox_gone`, `failed`,
+`opted_out`. Tell the person in one line; write again only if they ask, and never to someone who opted out.
 
 Referral. `find_people` with `items: [{first_name, last_name, company_domain}]` (or `linkedin_url`) and
 `detail: "full"`. Read `law.email`: with `consent_required`, no cold email; tell the person. Then `find_emails`

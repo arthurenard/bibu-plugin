@@ -68,8 +68,8 @@ Deals to act on, each with the reason:
   threshold for that stage. `deal.updated_at` shows roughly how long it has sat there (a note edit
   also moves it).
 - Back from leave: an out-of-office answer (an `auto_reply.received` event, or an `auto_reply`
-  message in a thread you read) whose `back_on` date is near or past. Bibu held their next emails
-  until the day after it; check what is due with `list_campaign_people` (`campaign_id`,
+  message in a thread you read) whose `back_on` date is near or past. Bibu held their next email
+  until the day after it (7 days at least without a date); check what is due with `list_campaign_people` (`campaign_id`,
   `person_ids`) and propose a fresh email if the planned one no longer fits.
 
 Speed, from the threads you read with `get_conversation`:
