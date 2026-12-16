@@ -21,6 +21,10 @@ Two limits to keep in mind:
 
 ## What you need from the person
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 The first time only (it then holds for every profile they bring in this conversation):
 
 - What they sell, the change it brings, and the proof they can cite.

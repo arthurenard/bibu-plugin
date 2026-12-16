@@ -12,7 +12,9 @@ bought or sent.
 
 ## What you need
 
-Ask only for what is missing, in one message:
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
 
 - Who buys: the roles, how senior they are, the kind and size of company, the countries.
 - The offer: what it does for that buyer, in one or two sentences.

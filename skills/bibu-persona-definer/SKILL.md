@@ -12,7 +12,9 @@ hands back filters you can search with.
 
 ## What you need from the person
 
-Ask for all of it at once:
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
 
 - The offer: what it does, what it replaces, roughly what it costs a customer a year.
 - The target companies, if already defined (industry, size, countries). If not, suggest running

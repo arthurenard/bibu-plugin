@@ -11,6 +11,10 @@ mobile numbers when the plan has phone numbers; the person makes the calls.
 
 ## What to ask first (one message, only what is missing)
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 1. The offer in one sentence and the outcome of a good call: a 20-minute meeting, a referral, a yes to a trial.
 2. Proof they may say out loud: named customers, real results. None is fine; then no proof lines.
 3. Who to call: a campaign's people who finished the sequence without replying, people who replied and went

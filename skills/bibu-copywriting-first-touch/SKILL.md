@@ -11,6 +11,10 @@ This skill goes from the people in the account to the `people` payload of `add_p
 
 ## What to ask the person (one message, only what is missing)
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 1. The offer and the proofs they stand behind (or a bibu-value-prop-lister inventory).
 2. The ask: one from bibu-cta-designer, or the default below (one question answerable in a line).
 3. The people: a search id, a campaign, a list of person ids, or their own contacts (a CSV with addresses and

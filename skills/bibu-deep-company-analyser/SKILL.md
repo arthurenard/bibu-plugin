@@ -14,6 +14,10 @@ tools and do all the judging. Bibu has no AI model and never rates an account.
 
 ## What you need from the person
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 - The company: website domain (best), LinkedIn page, or name and country.
 - What they sell and to whom it usually goes inside a client (role, team).
 - Any history with this company: a past deal, a client, a partner, a competitor.

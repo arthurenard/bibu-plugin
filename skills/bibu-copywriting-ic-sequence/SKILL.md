@@ -36,7 +36,9 @@ can still be a team lead, and then the bibu-copywriting-manager-sequence skill f
 
 ## What you need from the person
 
-Ask once, for the gaps only, in one message.
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
 
 1. The offer in one sentence, and the daily task it makes easier for this role.
 2. One practical tip or insight about that task that they are happy to give away (it powers email 2).

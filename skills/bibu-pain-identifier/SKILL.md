@@ -15,6 +15,10 @@ Bibu gives company and people data, and free counts.
 
 ## What you need from the person
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 - The company: website domain, LinkedIn page or exact name and country.
 - The offer in one or two sentences, and the problems it solves. Without this, you can describe the company but
   not choose which pains matter.

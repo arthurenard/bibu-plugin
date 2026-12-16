@@ -15,6 +15,10 @@ and emails, checks addresses and sends.
 
 ## What you need from the person
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 - What they sell, and the one trait a filter cannot express ("holds a waste transport licence", "lists an app on a
   given marketplace", "member of the regional bakers' federation").
 - Geography, company size, and the roles they want to reach.

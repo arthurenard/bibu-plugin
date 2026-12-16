@@ -14,6 +14,10 @@ You write; Bibu sends exactly what you write and adds nothing.
 
 ## What you need from the person
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 - What they sell, in their words, plus their website or a feature list if they have one.
 - The persona or personas they write to (from `bibu-persona-definer` if done): role, what that role answers for,
   what hurts it every week.

@@ -32,7 +32,9 @@ decide: the seniority value is a hint, not a verdict.
 
 ## What you need from the person
 
-Ask once, for the gaps only, in one message.
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
 
 1. The offer in one sentence, and the outcome it moves for this VP's function.
 2. Proof they stand behind: customers they may name, results that are real and cleared for use. None is fine: the

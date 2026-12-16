@@ -18,6 +18,10 @@ own data before anyone is emailed with them.
 
 ## What to ask first (one message, only what is missing)
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 1. Which job, and the current prompt if there is one.
 2. What goes wrong, with two or three real examples (a lead it kept, an email it wrote, a reply it misread).
 3. The facts the agent may use: the offer, the buyer, proof they may cite, claims never to make, the voice.

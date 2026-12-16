@@ -32,7 +32,9 @@ bibu-copywriting-vp-sequence skill may fit better.
 
 ## What you need from the person
 
-Ask once, for the gaps only, in one message.
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
 
 1. The offer in one sentence, and the concrete change it brings to the team's week.
 2. Real proof: customers they may name, results they can show. None is fine: no proof claims then.

@@ -13,14 +13,18 @@ Bibu does not record or store calls. Work only from what the person hands you.
 
 ## What you need
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 - The transcripts: pasted text, files (text, PDF, documents), or an export from the call recorder
   the person uses (Claap, Gong, Modjo or another). If a recorder is connected to you, fetch from it.
 - One line on what the person sells, and to whom they think they sell it.
 - Optional: the buyer types they want to focus on, and anything they want weighed more (pushback,
   competitors, timing).
 
-Ask all of it in one message, then start. With fewer than five calls, warn that the report gives
-leads to check in the next calls, not settled findings.
+With fewer than five calls, warn that the report gives leads to check in the next calls, not settled
+findings.
 
 ## 1. Prepare each call
 

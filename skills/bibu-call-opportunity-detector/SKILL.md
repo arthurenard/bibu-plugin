@@ -14,7 +14,9 @@ they paste. Bibu holds the people, the email threads and the deal stages.
 
 ## What you need
 
-Ask in one message, with defaults:
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
 
 - Where the calls come from: a connected call recorder (fetch the recordings and their transcripts
   with its own tools), an export file, or pasted text. Default range: the last 14 days, at most 40

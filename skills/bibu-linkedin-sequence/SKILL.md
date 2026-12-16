@@ -12,6 +12,10 @@ pastes the messages into LinkedIn themselves.
 
 ## What to ask the person (one message, only what is missing)
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 1. Who accepted: their LinkedIn profile link is best; otherwise first name, last name and company website.
 2. Whether the prospect already wrote anything on LinkedIn (a note with the acceptance, a reply).
 3. The offer and the proof they are happy to use, unless the conversation already has it (or a

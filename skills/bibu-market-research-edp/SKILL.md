@@ -15,7 +15,9 @@ web access and judgment; Bibu counts and searches.
 
 ## What you need from the person
 
-Gather these in a single exchange:
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
 
 1. What they sell and the problem it removes, in their customers' words if they have them.
 2. The segment: industries, company size, countries, roles.

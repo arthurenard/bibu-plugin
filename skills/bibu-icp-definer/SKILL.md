@@ -12,7 +12,9 @@ skill builds a few candidate profiles from evidence, turns each into filters, si
 
 ## What you need from the person
 
-Ask for all of it at once:
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
 
 - What they sell and the problem it solves, or their website.
 - Their best three to five customers, by website domain: the ones who bought fastest, pay the most or stay the

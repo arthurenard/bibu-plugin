@@ -13,9 +13,10 @@ approving every word that leaves.
 
 - `get_plan`: `send_reply` needs a paid plan. If the plan is `past_due`, prepare drafts only and point the person
   to their Plan page.
-- Ask the person once, then reuse it: what a good next step is (a call, a trial, a sample), their booking link if
-  they use one, facts and prices they are willing to give in writing, customers they may name, topics they never
-  discuss by email, and the language and sign-off they use.
+- You already know the person's business: never ask what they do or sell. Take what you can from your memory, their
+  files and their website, then ask once, only for what is missing, and reuse it: what a good next step is (a call, a
+  trial, a sample), their booking link if they use one, facts and prices they are willing to give in writing,
+  customers they may name, topics they never discuss by email, and the language and sign-off they use.
 
 ## Step 1: Collect what is new
 

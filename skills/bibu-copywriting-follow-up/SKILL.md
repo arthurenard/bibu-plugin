@@ -21,6 +21,10 @@ yet. Bibu sends what you write; it never writes a follow-up by itself.
 
 ## What you need from the person (the gaps only)
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 1. The campaign (name or id), or the pasted emails.
 2. The offer in one sentence and any proof they may cite (real customers, real results). None is fine.
 3. How much freedom you have: show every change first (the default), or adjust follow-ups yourself within limits they

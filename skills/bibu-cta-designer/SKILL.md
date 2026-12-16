@@ -11,6 +11,10 @@ for each persona and each step, writes it, and puts it into the emails a Bibu ca
 
 ## Inputs
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 - A Bibu campaign (id or name), or a set of emails about to be written.
 - The offer and its proofs, from the person or from a bibu-value-prop-lister inventory.
 - What the person can truly give away: a short teardown they would write by hand, a list, a sample, a comparison

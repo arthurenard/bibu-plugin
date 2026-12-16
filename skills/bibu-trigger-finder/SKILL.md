@@ -24,6 +24,10 @@ When the request could be either, ask the person whether they want a search or h
 
 ## What you need from the person
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 - The offer in one sentence, and the result a customer gets from it.
 - Who buys: the kind of company, and the role that signs.
 - Their last few customers, if any, and what had just happened at each one when the first talk began. This is

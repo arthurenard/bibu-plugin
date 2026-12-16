@@ -14,6 +14,10 @@ Bibu has no AI model and never judges a company or a reply.
 
 ## What you need from the person
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 - Their website or a short description of the offer, the buyer and the price range.
 - The rivals they already know, and any they are often compared with in deals.
 - What they need from it: angles for emails, answers to objections they keep hearing, or a list of one rival's

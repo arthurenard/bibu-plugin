@@ -15,6 +15,10 @@ two things: how many people fit each buyer you describe (free counts), and what 
 
 ## What to ask the person (one message, only what is missing)
 
+You already know the person's business: never ask what they do, what they sell or to whom. Fill in the list below from
+your memory, your earlier chats, their files and their website. Start your answer with what you know, clear and concise:
+they will correct it if needed. Ask, in one message, only for what none of these holds.
+
 1. Material: website pages (pasted text, or URLs you are able to open), a deck, a one-pager, case studies, call
    notes, customer quotes, reviews. One source is enough to start; each extra source adds proof.
 2. The buyers they know: who signs, who uses, who blocks.
