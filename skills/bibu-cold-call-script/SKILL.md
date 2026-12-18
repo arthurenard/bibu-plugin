@@ -1,13 +1,13 @@
 ---
 name: bibu-cold-call-script
-description: Turns the people a person found or emailed with Bibu into a ready-to-use HTML call sheet - one self-contained file with a branching call tree (what to say, the likely answers, where each leads), each lead's context from Bibu (role, company, emails already sent, their reply) and outcome buttons that export a CSV to feed back into Bibu. Calls happen outside Bibu, which can find mobile numbers (find_phones) but places no calls. Use it when someone says "write a cold call script for the people who didn't reply", "call tree for my Bibu leads", "prepare my calls for tomorrow", "script d'appel pour les prospects de ma campagne", "arbre d'appel à froid en HTML", "prépare mes appels de relance après les emails".
+description: Turns the people a person found or emailed with Bibu into a ready-to-use HTML call sheet - one self-contained file with a branching call tree (what to say, the likely answers, where each leads), each lead's context from Bibu (role, company, emails already sent, their reply) and outcome buttons that export a CSV to feed back into Bibu. Calls happen outside Bibu, which can find direct work phone numbers (find_phones) but places no calls. Use it when someone says "write a cold call script for the people who didn't reply", "call tree for my Bibu leads", "prepare my calls for tomorrow", "script d'appel pour les prospects de ma campagne", "arbre d'appel à froid en HTML", "prépare mes appels de relance après les emails".
 ---
 
 # Cold call tree from Bibu data
 
 Phone calls are a good second channel for people already emailed: the call can reference something true and recent.
 This skill builds a single HTML file the caller opens in a browser, offline. Bibu supplies the context, and the
-mobile numbers when the plan has phone numbers; the person makes the calls.
+direct work phone numbers when the plan has phone numbers; the person makes the calls.
 
 ## What to ask first (one message, only what is missing)
 
