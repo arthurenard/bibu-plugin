@@ -2,6 +2,10 @@
 
 Bibu is the e-mail outreach infrastructure for AI agents. Bibu finds people and their checked work emails, provides the domains and sending addresses, sends the emails your agent writes and brings the replies back to it. Your agent does the thinking: whom to target, what to write, how to answer. Bibu has no AI model inside.
 
+**Privacy in short:** Bibu returns work contact details only, from FullEnrich, another professional people database and public company registers.
+It keeps them on its legitimate interest (GDPR, article 6(1)(f)) and never sells them.
+Unsubscribed contacts are skipped: an unsubscribe, a bounce or a complaint puts the address on that sender's blocklist for good, and anyone can have their data removed by writing to arthur@meetbibu.com.
+
 This repository gives your agent two things:
 
 - **Bibu's MCP server** at `https://meetbibu.com/mcp`: one tool for each job (people, emails, sending addresses, campaigns, replies, the plan). Nothing runs on your computer.
@@ -16,7 +20,7 @@ Bibu returns named people's work details only: name, job title, company, city an
 - **Where the data comes from:** FullEnrich (work emails, work phone numbers, professional profiles); another professional people database; public company registers (France, UK, US) and US public filings; French public directories; Bibu's own records of earlier searches; and the lists a client brings itself. Anyone can ask Bibu where their data came from.
 - **Legal basis for holding it:** Bibu keeps what its sources return on its legitimate interest (GDPR, article 6(1)(f)): not repeating the same searches and checks. It keeps it 3 years, then deletes it, and never sells it. Each client writes on its own legal basis: in France, usually its legitimate interest in presenting an offer to professionals, about their job.
 - **How a listed person is removed:** they write to arthur@meetbibu.com to see, correct or delete their data, or to object. Bibu answers within a month, stops that sender's emails to the address and passes the request on to the sender.
-- **How people are told:** Bibu's [privacy policy](https://meetbibu.com/privacy) describes all of this. Bibu writes to no prospect itself: each email is written by a client's agent, and the client must tell the person what the law asks. For each person, Bibu marks what their country's law requires each email to carry (`law.duties`: the sender's postal address, "<ADV>" in the subject, a line saying why they receive it and how to stop). Bibu adds nothing to an email by itself. Its terms make each client responsible for what each email must carry, and Bibu's writing skills follow these marks.
+- **How people are told:** Bibu's [privacy policy](https://meetbibu.com/privacy) describes all of this. Bibu writes to no prospect itself: each email is written by a client's agent, and the client must tell the person what the law asks. For each person, Bibu marks what their country's law requires each email to carry (`law.duties`: the sender's postal address, "<ADV>" in the subject, a line saying why they receive it and how to stop). By default, Bibu's law guard also holds the emails that the person's country's law forbids, when Bibu can tell for sure (for example where prior consent is required), and tells the agent why; only the account's owner can turn it off. Bibu adds nothing to an email by itself. Its terms make each client responsible for what each email must carry, and Bibu's writing skills follow these marks.
 - **How people opt out:** a reply from the person stops their sequence. The unsubscribe link (`{{unsubscribe_url}}`, with the one-click unsubscribe header that mail apps show as a button), in each email that includes it, stops all that sender's campaign emails. Bibu's writing skills add the line saying how to stop, with this link, wherever the person's country's law asks for it. An address that unsubscribed, bounced or complained goes on the sender's blocklist, and the sender's campaigns never write to it again. Bibu tracks neither opens nor clicks.
 
 ## What the tools can do
@@ -27,7 +31,7 @@ Most tools only read. The others act:
 - **Delete or stop:** `remove_people`, `stop_campaign`, `delete_webhook`, `change_webhook_secret` (the old secret stops working).
 - **Use the plan's monthly counts:** `search_people`, `find_people`, `search_companies`, `find_companies`, `find_emails`, `find_phones`, `check_emails`. Each gives a free quote first (`quote_only: true`). No tool changes the plan or charges a card: only the person does, on Bibu's site.
 - **Send data out:** `add_webhook` and `test_webhook` (to the client's own address); `check_crm_contact`, `add_crm_note` and `create_crm_task` (to the client's own CRM).
-- **Change campaigns and settings:** `create_campaign`, `update_campaign`, `pause_campaign`, `pause_sending`, `stop_people`, `add_blocklist`, `remove_blocklist`, `update_deal`, `update_domain`, `update_mailbox`, `update_people_emails`, and `contact_bibu` (a message to Bibu's team).
+- **Change campaigns and settings:** `create_campaign`, `update_campaign`, `pause_campaign`, `pause_sending`, `stop_people`, `add_blocklist`, `remove_blocklist`, `update_deal`, `update_domain`, `update_mailbox`, `update_people_emails`, `import_people` (adds the client's own contacts to its account; sends nothing), and `contact_bibu` (a message to Bibu's team).
 - **Access:** at sign-in the person chooses what the agent may do: read only, or also data, campaigns, sending and webhooks. No tool changes it.
 
 ## Install

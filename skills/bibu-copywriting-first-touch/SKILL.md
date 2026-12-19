@@ -49,12 +49,16 @@ For each person, read `law.email`:
   employee's address. Leave that prospect out, or offer to write to the general address if the person has it.
 - `consent_required`: no cold email. List them apart for the person.
 
-Those are your defaults; Bibu blocks nothing, and the final call on each group is the person's.
+Those are your defaults. While the account's law guard is on (`get_account` `law_guard`, the default), Bibu also
+refuses or stops what it can tell for sure the law forbids, and says which rule; the final call on the rest is the
+person's.
 
 Then `law.duties`: with `adv_prefix` the subject starts with "<ADV> "; with `postal_address` the sender's postal
 address goes under the signature; with `notice_line` add one line saying why they receive this and how to stop,
 for which `{{unsubscribe_url}}` can serve. Bibu adds none of these by itself. The person decides; you prepare.
-These lines do not count in the word limit below.
+These lines do not count in the word limit below. With `law.sole_trader` (probably a sole trader: their address is
+personal data), write only about their work, say who you are and where you got their address, and offer a simple way
+to refuse.
 
 ## Step 3: One angle per person
 
